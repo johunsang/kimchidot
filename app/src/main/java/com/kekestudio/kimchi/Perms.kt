@@ -19,6 +19,21 @@ object Perms {
     private val MEDIA get() = if (Build.VERSION.SDK_INT >= 33)
         arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO) else arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
 
+    private val declaredCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+    /** 이 판(빌드)이 그 권한을 갖고 있는가. 스토어·홈페이지 판은 갤러리 전체 읽기(READ_MEDIA_*)가 아예 없고 사진 선택창만 쓴다 */
+    fun declared(ctx: Context, perm: String): Boolean = declaredCache.getOrPut(perm) {
+        runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, PackageManager.GET_PERMISSIONS).requestedPermissions?.contains(perm) == true }.getOrDefault(false)
+    }
+    /** 갤러리 전체를 읽을 수 있는 판인가(아니면 사진 선택창으로 사용자가 고른 것만 읽는다) */
+    fun galleryReadable(ctx: Context) = MEDIA.all { declared(ctx, it) }
+
+    /**
+     * 도구 이름 → (필요한 권한, 이유). 이 판에 없는 권한은 요구하지 않는다:
+     * 없는 권한을 물으면 시스템이 창도 없이 거절해 "허용했는데도 꺼짐"이 됐다(2026-11-30 사용자 의견, 홈페이지판에서 사진 기능이 전부 막힘).
+     */
+    fun forTool(ctx: Context, name: String): Pair<Array<String>, String>? =
+        forTool(name)?.takeUnless { (p, _) -> p.any { !declared(ctx, it) } && p.all { it in MEDIA } }
+
     /** 도구 이름 → (필요한 권한, 이유) */
     fun forTool(name: String): Pair<Array<String>, String>? = when (name) {
         "sms_read", "sms_later", "spending", "bills_subs", "event_ledger" -> SMS to "💬 문자 읽기·보내기"

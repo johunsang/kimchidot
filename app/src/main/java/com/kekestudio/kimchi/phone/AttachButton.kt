@@ -30,7 +30,11 @@ object AttachButton {
         Attachments.onChange = { paint() }
         setOnClickListener {
             if (Attachments.list(a).isNotEmpty()) { onLong(); return@setOnClickListener }
-            Thread { PhoneActions.pickMedia(a, "all", 10) }.start()
+            Thread {
+                val got = PhoneActions.pickMedia(a, "all", 10, byUser = true)
+                // 왜 안 붙었는지 알려 준다(취소·화면 없음·읽기 실패)
+                if (got.isEmpty()) PhoneActions.pickNote(a)?.let { m -> a.runOnUiThread { android.widget.Toast.makeText(a, m, android.widget.Toast.LENGTH_LONG).show() } }
+            }.start()
         }
         setOnLongClickListener { onLong(); true }
     }

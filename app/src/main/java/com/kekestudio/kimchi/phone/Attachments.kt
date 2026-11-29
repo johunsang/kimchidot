@@ -39,10 +39,13 @@ object Attachments {
 
     @Synchronized fun list(ctx: Context): List<Att> { load(ctx); prune(ctx); return items.toList() }
 
+    /** 지금 첨부를 AI 가 이미 봤는가(끝난 일의 첨부). 사용자가 새로 고르면 이것들은 비우고 새 묶음으로 시작한다 */
+    @Volatile internal var seenByAi = false
+
     @Synchronized fun takeFresh(ctx: Context): List<Att> {
         if (!freshForAi) return emptyList()
         freshForAi = false
-        return list(ctx)
+        return list(ctx).also { if (it.isNotEmpty()) seenByAi = true }
     }
 
     /** 날짜가 지난 첨부(어제 이전에 넣은 것)는 목록에서 뺀다. 갤러리의 사진·영상 파일은 지우지 않는다 */
@@ -54,14 +57,19 @@ object Attachments {
         timeInMillis = t; set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
     }.timeInMillis
 
-    @Synchronized fun add(ctx: Context, a: List<Att>, replace: Boolean = false) {
-        load(ctx); prune(ctx); if (replace) items.clear()
+    /**
+     * [newBatch] 사용자가 화면에서 직접 새로 고르거나 찍은 것: 앞선 첨부를 AI 가 이미 봤으면(끝난 일) 비우고 새로 시작한다.
+     * 지난 일의 사진이 다음 일에 섞이고 계속 쌓이던 문제(2026-11-30 사용자 의견). 도구가 일하는 중에 붙이는 것(편집 결과 등)은 그대로 더한다.
+     */
+    @Synchronized fun add(ctx: Context, a: List<Att>, replace: Boolean = false, newBatch: Boolean = false) {
+        load(ctx); prune(ctx); if (replace || newBatch && seenByAi && a.isNotEmpty()) items.clear()
+        if (a.isNotEmpty()) seenByAi = false
         a.forEach { n -> if (items.none { it.uri == n.uri }) items.add(n) }
         while (items.size > 10) items.removeAt(0)
         freshForAi = a.isNotEmpty(); persist(ctx)
     }
 
-    @Synchronized fun clear(ctx: Context) { load(ctx); items.clear(); freshForAi = false; persist(ctx) }
+    @Synchronized fun clear(ctx: Context) { load(ctx); items.clear(); freshForAi = false; seenByAi = false; persist(ctx) }
     @Synchronized fun remove(ctx: Context, uri: String) { load(ctx); items.removeAll { it.uri == uri }; persist(ctx) }
 
     fun fromUris(ctx: Context, uris: List<Uri>): List<Att> = uris.map { u ->

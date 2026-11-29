@@ -165,7 +165,7 @@ object ToolRegistry {
         ToolText.bind(env.ctx)
         val independent = name in independentTools || name == "search_all_malls" && a.optBoolean("purchase") ||
             name == "make_report" && !a.optBoolean("save_notion")
-        val permissions = com.kekestudio.kimchi.Perms.forTool(name)?.takeUnless { name == "photo_look" && a.optString("source", "attached").ifBlank { "attached" } == "attached" }
+        val permissions = com.kekestudio.kimchi.Perms.forTool(env.ctx, name)?.takeUnless { name == "photo_look" && a.optString("source", "attached").ifBlank { "attached" } == "attached" }
         if (!independent || permissions != null && !com.kekestudio.kimchi.Perms.has(env.ctx, permissions.first))
             com.kekestudio.kimchi.CommandSession.requirePhone()
         // 읽은 개인정보가 주소에 실려 나가거나, 외부 글에 속아 친구 맺기·스킬 설치를 하는 것을 막는다(Guard)
@@ -176,7 +176,7 @@ object ToolRegistry {
     }
     private fun run0(env: ToolEnv, name: String, a: JSONObject): String =
         // 📎 첨부 사진은 고를 때 이미 읽을 권한을 받았다 — 갤러리 권한을 묻느라 기다리지 않는다(첨부가 없으면 바로 "사진을 골라 달라"로 간다)
-        (com.kekestudio.kimchi.Perms.forTool(name)?.takeUnless { name == "photo_look" && a.optString("source", "attached").ifBlank { "attached" } == "attached" }?.let { (p, why) ->
+        (com.kekestudio.kimchi.Perms.forTool(env.ctx, name)?.takeUnless { name == "photo_look" && a.optString("source", "attached").ifBlank { "attached" } == "attached" }?.let { (p, why) ->
             if (p.contains(android.Manifest.permission.READ_SMS) && !com.kekestudio.kimchi.Sms.allowed(env.ctx)) {
                 com.kekestudio.kimchi.Perms.assistAsker?.invoke()
                 "문자 기능은 김치닷을 이 폰의 기본 디지털 어시스턴트 앱으로 지정해야 쓸 수 있음. 지정 안내 창을 띄웠음. 사용자에게 지정한 뒤 다시 부탁해 달라고 짧게 알릴 것"

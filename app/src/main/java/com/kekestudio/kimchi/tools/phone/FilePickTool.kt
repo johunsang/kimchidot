@@ -24,7 +24,7 @@ class FilePickTool : AgentTool {
         val kind = a.optString("kind", "media")
         val got = if (kind == "file") PhoneActions.pickFile(env.ctx, a.optString("mime", "*/*"))
         else PhoneActions.pickMedia(env.ctx, if (kind == "media") "all" else kind, a.optInt("max", 5))
-        if (got.isEmpty()) return "사용자가 아무것도 고르지 않았음"
+        if (got.isEmpty()) return "첨부된 것 없음: " + PhoneActions.pickReason()
         val seen = com.kekestudio.kimchi.phone.Vision.queueFreshAttachments(env.ctx)
         PhoneToolKit.attsCard(env, "📎 " + ToolText.t(R.string.t_pc_attached), got)
         return "고른 것 ${got.size}개를 첨부함: " + got.joinToString(", ") { "${it.name}(${it.mime}) ${it.uri}" } + (if (seen.isNotEmpty()) "\n사진은 바로 다음에 보인다" else "")

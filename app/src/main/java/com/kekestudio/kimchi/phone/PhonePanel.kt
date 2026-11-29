@@ -70,12 +70,16 @@ class PhonePanel(private val h: CardHost) {
             box.addView(FilesCard(h) { redraw() }.render(JSONObject().put("type", "files").put("title", tr(R.string.p_att_now)).put("attached", true)
                 .put("items", JSONArray().apply { atts.forEach { put(it.toJson()) } })), lp(MATCH, WRAP).apply { topMargin = dp(6) })
         }
+        // 첨부 비우기는 목록 바로 아래에 눈에 띄게(2026-11-30 사용자 의견: 비우려면 따로 요청해야 했다)
+        if (atts.isNotEmpty()) box.addView(Ui.run { pill(tr(R.string.p_att_clear_n, atts.size), c(R.color.card), c(R.color.me)) { Attachments.clear(this@with); redraw() } }, lp(MATCH, WRAP).apply { topMargin = dp(8) })
+        // 고르거나 찍은 뒤 안 붙었으면 이유를 알려 준다
+        fun told(block: () -> Boolean): () -> Unit = { bg { if (!block()) PhoneActions.pickNote(this@with)?.let { m -> runOnUiThread { toast(m) } } }; Unit }
         grid(box, listOf(
-            tr(R.string.p_pick_media) to { bg { PhoneActions.pickMedia(this, "all", 10) }; Unit },
-            tr(R.string.p_pick_file) to { bg { PhoneActions.pickFile(this) }; Unit },
-            tr(R.string.p_take_photo) to { bg { PhoneActions.takePhoto(this) }; Unit },
-            tr(R.string.p_take_video) to { bg { PhoneActions.takeVideo(this) }; Unit },
-        ) + if (atts.isNotEmpty()) listOf(tr(R.string.p_att_clear) to { Attachments.clear(this); redraw() }) else emptyList())
+            tr(R.string.p_pick_media) to told { PhoneActions.pickMedia(this, "all", 10, byUser = true).isNotEmpty() },
+            tr(R.string.p_pick_file) to told { PhoneActions.pickFile(this, byUser = true).isNotEmpty() },
+            tr(R.string.p_take_photo) to told { PhoneActions.takePhoto(this, byUser = true) != null },
+            tr(R.string.p_take_video) to told { PhoneActions.takeVideo(this, byUser = true) != null },
+        ))
 
         // 🤖 사진을 AI 에게
         section(box, tr(R.string.p_sec_ai))
@@ -258,6 +262,10 @@ class PhonePanel(private val h: CardHost) {
         job({
             if (!PhoneHub.ensure(a, PhoneFiles.permsFor(kind))) null else PhoneFiles.list(a, kind, q, limit = 30)
         }) { list ->
+            // 갤러리 전체를 읽지 않는 판: "권한 없음" 대신 사진 선택창을 연다
+            if (list == null && kind in setOf("images", "videos") && !com.kekestudio.kimchi.Perms.galleryReadable(a)) {
+                Thread { if (PhoneActions.pickMedia(a, kind, 10, byUser = true).isEmpty()) PhoneActions.pickNote(a)?.let { m -> a.runOnUiThread { toast(m) } } }.start(); return@job
+            }
             if (list == null) { toast(a.tr(R.string.p_no_perm)); return@job }
             val d = BottomSheetDialog(a)
             val box = Ui.vbox(a).apply { setPadding(a.dp(16), a.dp(16), a.dp(16), a.dp(24)); background = Ui.sheetBg(a) }

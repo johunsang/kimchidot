@@ -200,4 +200,8 @@
     <string name="p_yt_video">⬇️ 영상 받는 중 · %1$s · %2$s</string>
     <string name="p_yt_v">⬇️ 영상 %1$s</string>
     <string name="p_yt_a">⬇️ 소리 %1$s</string>
+    <string name="p_pick_cancelled">고른 것이 없어 첨부하지 않았어요(선택 취소)</string>
+    <string name="p_pick_no_screen">김치닷 화면이 앞에 없어 선택창을 열지 못했어요. 앱을 연 채로 다시 해 주세요.</string>
+    <string name="p_pick_unreadable">고른 파일을 읽지 못해 첨부하지 못했어요. 다른 것으로 다시 골라 주세요.</string>
+    <string name="p_att_clear_n">🧹 첨부 %1$d개 모두 비우기</string>
 </resources>

@@ -68,6 +68,8 @@ object PhoneHub {
     fun ensure(ctx: Context, perms: List<String>): Boolean {
         val need = perms.filter { ctx.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
         if (need.isEmpty()) return true
+        // 이 판에 없는 권한은 물어도 창 없이 거절된다 → 묻지 않고 바로 "없음"
+        if (need.any { !com.kekestudio.kimchi.Perms.declared(ctx, it) }) return false
         val r = await(ActivityResultContracts.RequestMultiplePermissions(), need.toTypedArray(), 120) ?: return false
         return need.all { r[it] == true || ctx.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
     }

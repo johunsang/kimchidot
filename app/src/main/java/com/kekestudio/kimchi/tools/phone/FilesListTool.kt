@@ -24,6 +24,9 @@ class FilesListTool : AgentTool {
     override fun label(a: JSONObject) = "📁 ${ToolText.t(R.string.t_lb_109)} · ${a.optString("kind")} ${a.optString("query")}".trim()
     override fun run(env: ToolEnv, a: JSONObject): String {
         val kind = a.optString("kind", "recent")
+        // 스토어·홈페이지 판은 갤러리 전체를 읽지 않는다(사진 선택창만). 권한을 켜라고 안내하면 사용자가 켤 수 없는 것을 찾게 된다
+        if (kind in setOf("images", "videos", "recent") && !com.kekestudio.kimchi.Perms.galleryReadable(env.ctx))
+            return "이 앱은 갤러리 전체 목록을 읽지 않음(사진 선택창으로 사용자가 고른 것만 읽음). 권한을 허용하라고 안내하지 말 것. 바로 file_pick(kind=${if (kind == "videos") "videos" else "images"}) 을 불러 사용자가 고르게 할 것"
         if (!PhoneHub.ensure(env.ctx, PhoneFiles.permsFor(kind))) return "사진·파일 읽기 권한이 없어 목록을 못 봄. 사용자에게 권한을 허락하거나 file_pick 으로 직접 고르라고 안내"
         val list = PhoneFiles.list(env.ctx, kind, a.optString("query"), a.optInt("days"), a.optInt("limit", 12).coerceIn(1, 40))
         if (list.isEmpty()) return "찾은 파일 없음(kind=$kind). 안드로이드 11+ 는 다른 앱이 만든 문서가 목록에 안 보일 수 있으니 file_pick 을 권함"
