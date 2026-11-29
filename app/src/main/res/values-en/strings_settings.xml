@@ -164,4 +164,16 @@
     <string name="s_w_mic">🎤\nTalk</string>
     <string name="s_w_mic_cd">Talk now</string>
     <string name="s_ai_open">Open AI connection &amp; model settings</string>
+    <string name="ak_steps">No %1$s key yet? Tap the button below. Sign in, create a key and tap copy. Kimchi Dot connects it for you.</string>
+    <string name="ak_btn">Get a key and connect</string>
+    <string name="ak_paste">Paste copied key and connect</string>
+    <string name="ak_paste_none">No copied %1$s key found. Copy it on the key page, then tap again.</string>
+    <string name="ak_hint">Opening the %1$s key page. Create a key and tap copy to connect.</string>
+    <string name="ak_bar">Create a key and tap copy to connect</string>
+    <string name="ak_ask_title">Connect %1$s</string>
+    <string name="ak_ask_text">Connect with the key you just copied (ends in %1$s)? The key stays on this phone.</string>
+    <string name="ak_yes">Connect</string>
+    <string name="ak_no">No</string>
+    <string name="ak_done">✔ %1$s connected · %2$s</string>
+    <string name="ak_fail">Could not verify the %1$s key. Please copy it again.</string>
 </resources>

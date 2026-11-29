@@ -164,4 +164,16 @@
     <string name="s_w_mic">🎤\n說話</string>
     <string name="s_w_mic_cd">立即說話</string>
     <string name="s_ai_open">開啟 AI 連線與模型設定</string>
+    <string name="ak_steps">還沒有 %1$s 金鑰？請點下面的按鈕。登入後建立金鑰並點複製，Kimchi Dot會自動連接。</string>
+    <string name="ak_btn">取得金鑰並立即連接</string>
+    <string name="ak_paste">貼上已複製的金鑰並連接</string>
+    <string name="ak_paste_none">沒有已複製的 %1$s 金鑰。請在金鑰頁面複製後再點一次。</string>
+    <string name="ak_hint">正在開啟 %1$s 金鑰頁面。建立金鑰並點複製即可連接。</string>
+    <string name="ak_bar">建立金鑰並點複製即可連接</string>
+    <string name="ak_ask_title">連接 %1$s</string>
+    <string name="ak_ask_text">用剛複製的金鑰（末尾 %1$s）連接嗎？金鑰只儲存在這支手機上。</string>
+    <string name="ak_yes">連接</string>
+    <string name="ak_no">否</string>
+    <string name="ak_done">✔ %1$s 已連接 · %2$s</string>
+    <string name="ak_fail">無法驗證 %1$s 金鑰。請重新複製。</string>
 </resources>

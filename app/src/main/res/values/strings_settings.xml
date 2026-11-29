@@ -164,4 +164,16 @@
     <string name="s_w_mic">🎤\n말하기</string>
     <string name="s_w_mic_cd">바로 말하기</string>
     <string name="s_ai_open">AI 연결·모델 설정 열기</string>
+    <string name="ak_steps">%1$s 키가 없으면 아래 버튼을 누르세요. 로그인해서 키를 만들고 복사만 누르면 김치닷이 알아서 연결해요.</string>
+    <string name="ak_btn">키 받아서 바로 연결</string>
+    <string name="ak_paste">복사해 둔 키 붙여 넣어 연결</string>
+    <string name="ak_paste_none">복사해 둔 %1$s 키가 없어요. 키 화면에서 복사한 뒤 다시 눌러 주세요.</string>
+    <string name="ak_hint">%1$s 키 화면을 열어요. 키를 만들고 복사를 누르면 바로 연결해요.</string>
+    <string name="ak_bar">키를 만들고 복사를 누르면 바로 연결해요</string>
+    <string name="ak_ask_title">%1$s 연결</string>
+    <string name="ak_ask_text">방금 복사한 키(끝 %1$s)로 연결할까요? 키는 이 폰에만 저장해요.</string>
+    <string name="ak_yes">연결</string>
+    <string name="ak_no">아니요</string>
+    <string name="ak_done">✔ %1$s 연결됨 · %2$s</string>
+    <string name="ak_fail">%1$s 키 확인에 실패했어요. 키를 다시 복사해 주세요.</string>
 </resources>

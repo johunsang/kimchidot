@@ -164,4 +164,16 @@
     <string name="s_w_mic">🎤\n話す</string>
     <string name="s_w_mic_cd">すぐ話す</string>
     <string name="s_ai_open">AI接続・モデル設定を開く</string>
+    <string name="ak_steps">%1$s のキーがなければ下のボタンを押してください。ログインしてキーを作り、コピーを押すだけでKimchi Dotが接続します。</string>
+    <string name="ak_btn">キーを取得してすぐ接続</string>
+    <string name="ak_paste">コピーしたキーを貼り付けて接続</string>
+    <string name="ak_paste_none">コピーした %1$s のキーがありません。キー画面でコピーしてからもう一度押してください。</string>
+    <string name="ak_hint">%1$s のキー画面を開きます。キーを作ってコピーを押すとすぐ接続します。</string>
+    <string name="ak_bar">キーを作ってコピーを押すとすぐ接続します</string>
+    <string name="ak_ask_title">%1$s を接続</string>
+    <string name="ak_ask_text">今コピーしたキー（末尾 %1$s）で接続しますか？キーはこのスマホにだけ保存します。</string>
+    <string name="ak_yes">接続</string>
+    <string name="ak_no">いいえ</string>
+    <string name="ak_done">✔ %1$s 接続済み · %2$s</string>
+    <string name="ak_fail">%1$s のキーを確認できませんでした。もう一度コピーしてください。</string>
 </resources>

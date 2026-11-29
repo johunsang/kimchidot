@@ -440,6 +440,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
     private var shown = false   // 앱 화면을 보고 있는가(안 보고 있을 때만 진행 중 알림을 띄운다)
     override fun onPause() {
         shown = false
+        AiKeyAssist.detach(this)
         // 로그인 쿠키를 바로 저장(앱이 바로 꺼지거나 다시 깔려도 로그인이 풀리지 않게)
         runCatching { android.webkit.CookieManager.getInstance().flush() }
         if (voiceBot.talkMode) toggleTalk()
@@ -505,6 +506,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
         super.onResume()
         maybeStartSetup()
         maybeRenewExaone()
+        window.decorView.post { AiKeyAssist.attach(this) }   // AI 키 쉽게 연결: 키 화면에서 복사하면 알아채 묻는다
         shown = true; WorkNotice.done(this)
         com.kekestudio.kimchi.friends.FriendHub.onChat = { t -> runOnUiThread { msgs.add(Msg("assistant", t)); store.saveMessages(msgs); render() } }
         ShortsAuto.onState = { on -> runOnUiThread {

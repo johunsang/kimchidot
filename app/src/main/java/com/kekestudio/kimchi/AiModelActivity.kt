@@ -134,6 +134,19 @@ class AiModelActivity : AppCompatActivity() {
             if (cur.id == "exaone") box.addView(Ui.run { pill(tr(R.string.ex_auto_btn), c(R.color.brand), 0xFFFFFFFF.toInt()) {
                 startActivity(ExaoneSetup.startIntent(this@AiModelActivity)); finish()
             } }, gap())
+            // 제미나이·클로드·딥시크: 키 화면을 열고, 복사하면 알아서 연결(AiKeyAssist). 이미 복사해 뒀으면 한 번에 붙여 넣어 연결
+            if (AiKeyAssist.supports(cur.id)) {
+                box.addView(text(tr(R.string.ak_steps, cur.label), 13f, c(R.color.sub)), gap())
+                box.addView(pill(tr(R.string.ak_btn), c(R.color.brand), 0xFFFFFFFF.toInt()) { AiKeyAssist.begin(this, cur.id); finish() }, gap())
+                box.addView(pill(tr(R.string.ak_paste), c(R.color.card), c(R.color.ink)) {
+                    val k = AiKeyAssist.fromClipboard(this, cur.id)
+                    if (k == null) Toast.makeText(this, tr(R.string.ak_paste_none, cur.label), Toast.LENGTH_LONG).show()
+                    else AiKeyAssist.connect(this, cur.id, k) { ok, model ->
+                        if (ok) getSystemService(android.content.ClipboardManager::class.java)?.let { AiKeyAssist.clearClip(it) }
+                        Toast.makeText(this, if (ok) tr(R.string.ak_done, cur.label, model) else tr(R.string.ak_fail, cur.label), Toast.LENGTH_LONG).show(); draw()
+                    }
+                }, gap())
+            }
             // 모델 드롭다운: 키로 받은 목록, 최신이 맨 위
             box.addView(text(tr(R.string.s_pmodel, cur.label), 13f, c(R.color.sub), true), gap())
             val mlist = (listOf(AiProviders.model(this, cur.id)) + AiProviders.defaults(cur.id)).distinct().toMutableList()
