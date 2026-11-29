@@ -1,0 +1,21 @@
+# 김치 공개 사이트(gimchi.app): 개인정보처리방침·지원 정적 페이지. 배포: cd kimchi/site && npx wrangler deploy
+name = "kimchi-site"
+compatibility_date = "2026-10-01"
+account_id = "d1532c124d033073b3e89251e57af0ad"
+workers_dev = false
+main = "src/video.js"
+routes = [{ pattern = "gimchi.app", custom_domain = true }]
+
+[assets]
+binding = "ASSETS"
+# 모든 요청이 워커를 거친다: http→https 넘기기와 보안 헤더를 붙이려고(2026-11-27 보안 점검). 예전에는 ["/guide/kimchidot-motion-180s-ko.mp4", "/download/kimchidot.apk", "/dl/done", "/dl/stats"] 만 거쳤다
+run_worker_first = true
+directory = "./public"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+# 설치 파일 받기·업데이트 횟수(익명 숫자만: 날짜·종류·버전별 합계). 현황은 /dl/stats (비밀값 STATS_TOKEN = _secrets/kimchi/data.env 의 ADMIN_TOKEN)
+[[d1_databases]]
+binding = "STATS"
+database_name = "kimchi-site-stats"
+database_id = "520374d0-5841-4dd2-ac60-1b60cf6b0347"

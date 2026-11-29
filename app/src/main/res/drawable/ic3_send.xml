@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phosphor Icons "arrow-up-bold" (MIT, https://phosphoricons.com) — tools/make_design.py 로 생성 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp" android:height="36dp" android:viewportWidth="416" android:viewportHeight="416">
+    <path android:fillColor="#F2553F" android:pathData="M208.0,0a208.0,208.0 0 1,1 0,416a208.0,208.0 0 1,1 0,-416z"/>
+    <group android:translateX="80" android:translateY="80">
+        <path android:fillColor="#FFFFFF" android:pathData="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/>
+    </group>
+</vector>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 기본은 https 만. 11번가 모바일 상품 화면은 사이트가 스스로 http 로 넘겨서(https 로 열어도 http://m.11st.co.kr 로 보냄)
+     앱 안 브라우저가 "웹페이지를 사용할 수 없음"이 됐다(2026-11-14 시험). 그 도메인만 http 를 허용한다. 다른 곳은 그대로 막는다. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">11st.co.kr</domain>
+    </domain-config>
+</network-security-config>

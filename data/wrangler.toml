@@ -1,0 +1,39 @@
+name = "kimchi-data"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+account_id = "d1532c124d033073b3e89251e57af0ad"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "data.gimchi.app", custom_domain = true }]
+
+# 공개 데이터 저장소 (개인정보·질문 원문은 넣지 않는다)
+[[d1_databases]]
+binding = "DB"
+database_name = "kimchi-data"
+database_id = "6094c787-6705-4bb5-9089-84826cd1fc6f"
+migrations_dir = "migrations"
+
+# 수집: 30분마다(작업마다 주기는 src/index.js JOBS), 정리는 매일 04시(KST) 첫 실행 때
+[triggers]
+crons = ["*/30 * * * *"]
+
+[vars]
+# RapidAPI 에서 구독한 API 이름(쉼표). 사용자 구독(2026-11-13): exchangerate(BASIC), odds(Live Sports Odds PRO, sport-agent 와 공용), crypto-news(BASIC 월 100), aerodatabox(BASIC 월 400유닛)·booking(BASIC 월 20)·product-search(BASIC 월 100) — 키 신청 세션이 구독
+RAPID_SUBS = "exchangerate,odds,crypto-news,aerodatabox,booking,product-search"
+
+# 조회 요청 수 제한: IP당 1분 120번, 기기(X-Kimchi-Dev)당 1분 60번
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "2001"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "LIMIT_DEV"
+namespace_id = "2002"
+simple = { limit = 60, period = 60 }
+
+# 비밀값(wrangler secret put): RAPIDAPI_KEY, APP_KEY(앱 서명), ADMIN_TOKEN(수동 수집)
+
+# 배포 버전 id·시각(관리 화면)
+[version_metadata]
+binding = "CF_VERSION_METADATA"

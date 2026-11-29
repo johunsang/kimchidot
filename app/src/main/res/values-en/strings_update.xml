@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 직접 설치판 자동 업데이트(SelfUpdate.kt) -->
+    <string name="up_channel">Updates</string>
+    <string name="up_busy">Checking for updates</string>
+    <string name="up_check_fail">Could not check for updates. Please check your connection</string>
+    <string name="up_latest">You are on the latest version (%1$s)</string>
+    <string name="up_available">Version %1$s is available</string>
+    <string name="up_tap">Tap to update. Your records stay</string>
+    <string name="up_downloading">Downloading the new version %1$d%%</string>
+    <string name="up_download_fail">Could not download the new version. Please try again later</string>
+    <string name="up_installing">Installing. Kimchi Dot will close briefly. You will get a notification when it is done</string>
+    <string name="up_ready">The new version is downloaded. Tap Install</string>
+    <string name="up_install_fail">Could not install. Please download again at gimchi.app/download</string>
+    <string name="up_row">Check for updates</string>
+    <string name="up_now">Update now</string>
+    <string name="up_auto">Auto-update on Wi-Fi</string>
+    <string name="up_auto_sub">New versions are downloaded and installed for you. The first time you need to tap Install</string>
+    <string name="up_later">Later</string>
+    <string name="up_need_perm">To install the new version, turn on "Allow from this source". Come back and the install continues</string>
+    <string name="up_done">Kimchi Dot was updated to %1$s</string>
+    <string name="up_done_tap">Tap to open</string>
+</resources>

@@ -1,0 +1,7 @@
+{
+  "name": "kimchi-kskill-api",
+  "private": true,
+  "description": "한국형 스킬(k-skill)용 공개 자료 중계 서버. k-skill-proxy(MIT)를 Cloudflare Worker 로 돌린다",
+  "scripts": { "dev": "wrangler dev --local --port 8798", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4" }
+}

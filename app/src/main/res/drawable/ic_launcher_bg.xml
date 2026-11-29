@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 아이콘 바탕: 김치 빨강 그러데이션 (tools/make_logo_v5.py) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="270" android:startColor="#FF6A45" android:centerColor="#F03A23" android:endColor="#C81E12"/>
+</shape>

@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 주변 와이파이 목록을 대화에서 보여 주기(WifiDesk) -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- "김치야" 부르면 듣기(설정에서 켤 때만) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- ChatGPT 로그인을 기다리는 동안만(브라우저가 앞에 있어도 로그인 결과를 받고 토큰을 바꾸려고) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- 통화 기록(놓친 전화 챙기기), 정확한 위치·앱을 닫아도 도착 알기, 늦지 않게(배터리 절약 예외·정확한 알람) — 스토어판에서는 뺀다 -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <!-- 📱 폰: 사진·영상·음악 목록(필요할 때만 묻는다), 시계 앱 알람, 옛 폰 갤러리 저장 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- 와이파이·세로 화면은 없어도 설치되게(Play 사전 검사 "필수 하드웨어 기능 선언", 2026-11-21) -->
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
+
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.DIAL" /></intent>
+        <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="smsto" /></intent>
+        <intent><action android:name="android.intent.action.INSERT" /><data android:mimeType="vnd.android.cursor.dir/event" /></intent>
+        <intent><action android:name="android.intent.action.INSERT" /><data android:mimeType="vnd.android.cursor.dir/raw_contact" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent>
+        <!-- 📱 폰: 앱 열기·카메라·파일 열기/공유·시계 -->
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+        <intent><action android:name="android.media.action.VIDEO_CAPTURE" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:mimeType="*/*" /></intent>
+        <intent><action android:name="android.intent.action.SEND" /><data android:mimeType="*/*" /></intent>
+        <intent><action android:name="android.intent.action.SET_ALARM" /></intent>
+        <intent><action android:name="android.intent.action.SET_TIMER" /></intent>
+    </queries>
+
+    <application
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Kimchi"
+        android:localeConfig="@xml/locales_config">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 기본 도우미 앱으로 고를 수 있게: 홈 버튼 길게 누르기·전원 길게 누르기로 김치닷이 열린다(설정 > 기본 앱 > 디지털 어시스턴트) -->
+            <intent-filter><action android:name="android.intent.action.ASSIST" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.VOICE_COMMAND" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+        <!-- 공유해서 맡기기: 다른 앱의 공유 목록에 김치닷이 뜬다(링크·글·캡처). 아래에서 카드 한 장만 올라온다 -->
+        <activity android:name=".ShareActivity" android:exported="true" android:theme="@style/Theme.Kimchi.Popup" android:excludeFromRecents="true"
+            android:taskAffinity="" android:windowSoftInputMode="adjustResize" android:label="@string/app_name">
+            <intent-filter><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="image/*" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.SEND_MULTIPLE" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="image/*" /></intent-filter>
+            <!-- 어느 앱에서든 글자를 길게 눌러 고르면 뜨는 메뉴에 "김치닷" -->
+            <intent-filter><action android:name="android.intent.action.PROCESS_TEXT" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
+        </activity>
+        <activity android:name=".MenuActivity" android:exported="false" />
+        <activity android:name=".ForeignActivity" android:exported="false" />
+        <activity android:name=".ShopActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".AiTelActivity" android:exported="false" />
+        <activity android:name=".AiModelActivity" android:exported="false" />
+        <activity android:name=".AiTelLinkActivity" android:exported="false" />
+        <activity android:name=".OnboardingActivity" android:exported="false" />
+        <activity android:name=".TasteActivity" android:exported="false" />
+        <activity android:name=".DoListActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+        <activity android:name=".ReservationActivity" android:exported="false" />
+        <activity android:name=".ArchiveActivity" android:exported="false" />
+        <activity android:name=".OAuthReturnActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="false">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kimchidot" android:host="oauth-done" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".meeting.MeetingActivity" android:exported="false" android:launchMode="singleTop" />
+        <activity android:name=".MyActivity" android:exported="false" />
+        <activity android:name=".CallGuideActivity" android:exported="false" />
+        <activity android:name=".cards.PlaneMapActivity" android:exported="false" android:theme="@style/Theme.Kimchi" />
+        <!-- PC에서 쓰기: PC 화면(gimchi.app/pc)의 QR 로 짝짓기. 폰 기본 카메라로 찍으면 이 링크로 들어온다 -->
+        <activity android:name=".pc.PcLinkActivity" android:exported="true" android:launchMode="singleTop" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kimchidot" android:host="pc" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".friends.FriendsActivity" android:exported="false" />
+        <activity android:name=".friends.FriendChatActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".friends.CallActivity" android:exported="false" android:screenOrientation="portrait" android:showWhenLocked="true" android:turnScreenOn="true" />
+        <activity android:name=".phone.MediaEditorActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".QuickReplyActivity" android:exported="false" android:theme="@style/Theme.Kimchi.Popup"
+            android:excludeFromRecents="true" android:taskAffinity="com.kekestudio.kimchi.quick" android:launchMode="singleTop" />
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/phone_files" />
+        </provider>
+        <receiver android:name=".QuickReplyAction" android:exported="false" />
+        <receiver android:name=".ReminderReceiver" android:exported="false" />
+        <receiver android:name=".tools.idol.IdolAlarmReceiver" android:exported="false" />
+        <receiver android:name=".SmsLaterReceiver" android:exported="false" />
+        <service android:name=".MessengerListener" android:exported="false"
+            android:label="김치닷 메신저 연결"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
+        </service>
+        <service android:name=".friends.CallListenService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="친구 김치 영상전화 수신 대기(WebSocket 신호)" />
+        </service>
+        <service android:name=".WorkService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".OAuthLoginService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".WakeWordService" android:exported="false" android:foregroundServiceType="microphone" />
+        <service android:name=".meeting.MeetingRecService" android:exported="false" android:foregroundServiceType="microphone" />
+        <!-- 기본 도우미 앱: 홈·전원 길게 누르면 지금 보던 화면의 글·주소를 받아 카드로 -->
+        <service android:name=".assist.AssistService" android:exported="true" android:label="@string/app_name" android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <meta-data android:name="android.voice_interaction" android:resource="@xml/assist_service" />
+            <intent-filter><action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
+        </service>
+        <service android:name=".assist.AssistSessionService" android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <service android:name=".assist.AssistRecognition" android:exported="true" android:label="@string/app_name">
+            <intent-filter><action android:name="android.speech.RecognitionService" /></intent-filter>
+        </service>
+        <!-- 걸려 오는 전화 가려내기(스팸 신고 확인, 막지는 않음) -->
+        <service android:name=".SpamScreen" android:exported="true" android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter><action android:name="android.telecom.CallScreeningService" /></intent-filter>
+        </service>
+        <receiver android:name=".WorkStopReceiver" android:exported="false" />
+        <receiver android:name=".tools.phone.ArriveReceiver" android:exported="false" />
+        <!-- 빠른 설정 칸: 한 번 눌러 말로 맡기기 -->
+        <service android:name=".TalkTile" android:exported="true" android:label="@string/app_name" android:icon="@drawable/ic5_microphone"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <receiver android:name=".KimchiWidget" android:exported="false" android:label="김치닷">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/kimchi_widget" />
+        </receiver>
+        <receiver android:name=".SmsResultReceiver" android:exported="false" />
+        <receiver android:name=".TestReplyReceiver" android:exported="false" />
+        <receiver android:name=".SmsReceiver" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999"><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
+        </receiver>
+        <!-- 앱 언어 기억(Android 12 이하) -->
+        <service android:name="androidx.appcompat.app.AppLocalesMetadataHolderService" android:enabled="false" android:exported="false">
+            <meta-data android:name="autoStoreLocales" android:value="true" />
+        </service>
+        <activity android:name=".DialActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".PhoneCallActivity" android:exported="false"
+            android:launchMode="singleTop" android:excludeFromRecents="true"
+            android:showWhenLocked="true" android:turnScreenOn="true" android:taskAffinity=".incall" />
+        <receiver android:name=".PhoneCallAction" android:exported="false" />
+        <service android:name=".KimchiInCallService" android:exported="true"
+            android:permission="android.permission.BIND_INCALL_SERVICE">
+            <meta-data android:name="android.telecom.IN_CALL_SERVICE_UI" android:value="true" />
+            <intent-filter><action android:name="android.telecom.InCallService" /></intent-filter>
+        </service>
+    </application>
+</manifest>

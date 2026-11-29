@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 김치닷 얼굴 "닷" (2026-11-14 새 로고): 김치 빨강 둥근 네모 + 흰 눈 두 개. 앱 안에서는 DotFace 가 같은 모양을 직접 그림 -->
+  <defs>
+    <linearGradient id="b" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FF6A45"/><stop offset="0.55" stop-color="#F03A23"/><stop offset="1" stop-color="#C81E12"/>
+    </linearGradient>
+    <radialGradient id="h" cx="0.3" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="56" y="56" width="400" height="400" rx="150" fill="url(#b)"/>
+  <rect x="56" y="56" width="400" height="400" rx="150" fill="url(#h)"/>
+  <ellipse cx="194" cy="244" rx="29" ry="42" fill="#FFFFFF"/>
+  <ellipse cx="318" cy="244" rx="29" ry="42" fill="#FFFFFF"/>
+</svg>

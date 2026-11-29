@@ -1,0 +1,3888 @@
+[
+ {
+  "slots": [
+   {
+    "opts": [
+     "식당",
+     "카페",
+     "미용실",
+     "네일·속눈썹",
+     "세탁소",
+     "꽃집",
+     "정비소"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "가게 종류"
+   },
+   {
+    "opts": [],
+    "kind": "place",
+    "optional": false,
+    "key": "가게"
+   },
+   {
+    "opts": [
+     "영업시간",
+     "예약 가능한지",
+     "재고 있는지",
+     "가격"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "물어볼 것"
+   }
+  ],
+  "ask": "가게에 대신 전화해서 물어봐 줘",
+  "section": "전화·문자",
+  "title": "가게·병원에 대신 전화해서 물어볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "회사"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "용건"
+   }
+  ],
+  "ask": "고객센터에 대신 전화해 줘",
+  "section": "전화·문자",
+  "title": "고객센터에 대신 전화해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "06:00",
+     "06:30",
+     "07:00",
+     "07:30",
+     "08:00"
+    ],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   },
+   {
+    "opts": [
+     "내일 한 번",
+     "평일마다",
+     "매일"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "언제"
+   }
+  ],
+  "ask": "아침에 전화로 깨워 줘",
+  "section": "전화·문자",
+  "title": "아침에 전화로 깨워 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "지금 바로",
+    "5분 뒤"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "언제"
+  }],
+  "ask": "나한테 시험 전화 걸어 줘",
+  "section": "전화·문자",
+  "title": "제 전화를 먼저 한번 받아 보세요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "지금부터 1시간",
+     "오늘 회의 시간",
+     "직접 정하기"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "언제"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "받을 때 할 말"
+   }
+  ],
+  "ask": "바쁠 때 전화 대신 받아 줘",
+  "section": "전화·문자",
+  "title": "걸려 온 전화를 대신 받아 메모해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "받는 사람"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "내용"
+   }
+  ],
+  "ask": "여러 사람에게 단체 문자 보내 줘",
+  "section": "전화·문자",
+  "title": "여러 사람에게 문자를 한 번에 보내 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "받는 사람"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "내용"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   }
+  ],
+  "ask": "나중에 보낼 문자 예약해 줘",
+  "section": "전화·문자",
+  "title": "정한 시간에 문자를 대신 보내 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "place",
+    "optional": false,
+    "key": "병원"
+   },
+   {
+    "opts": [
+     "진료 예약",
+     "진료 가능한 시간",
+     "검사·서류 문의",
+     "비용 문의"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "용건"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": true,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": true,
+    "key": "시각"
+   }
+  ],
+  "ask": "병원에 문자로 물어봐 줘",
+  "section": "전화·문자",
+  "title": "병원에 문자로 물어볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "식당",
+     "카페",
+     "미용실",
+     "네일·속눈썹",
+     "세탁소",
+     "꽃집",
+     "정비소"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "가게 종류"
+   },
+   {
+    "opts": [],
+    "kind": "place",
+    "optional": false,
+    "key": "가게"
+   },
+   {
+    "opts": [
+     "예약 가능한지",
+     "영업시간",
+     "재고 있는지",
+     "가격"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "물어볼 것"
+   }
+  ],
+  "ask": "가게에 문자로 물어봐 줘",
+  "section": "전화·문자",
+  "title": "가게에 문자로 물어볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "누구"
+   },
+   {
+    "opts": [
+     "알겠다고",
+     "정중히 거절",
+     "나중에 연락",
+     "직접 적기"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "답장 방향"
+   }
+  ],
+  "ask": "이 사람 문자 내 말투로 답해 줘",
+  "section": "전화·문자",
+  "title": "문자 답장을 제 말투로 대신 해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "번호"
+  }],
+  "ask": "이 번호 스팸인지 확인해 줘",
+  "section": "전화·문자",
+  "title": "모르는 번호가 스팸인지 확인해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "누구"
+  }],
+  "ask": "연락처에서 사람 찾아 줘",
+  "section": "전화·문자",
+  "title": "연락처에서 사람을 찾아 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "어느 방"
+   },
+   {
+    "opts": [
+     "오늘",
+     "어제부터",
+     "이번 주"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "기간"
+   }
+  ],
+  "ask": "단톡방 놓친 얘기 요약해 줘",
+  "section": "전화·문자",
+  "title": "단톡방에서 놓친 이야기를 요약해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "휘발유",
+    "경유",
+    "고급휘발유",
+    "LPG"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "기름"
+  }],
+  "ask": "근처 최저가 주유소 찾아 줘",
+  "section": "한국 생활 필수",
+  "title": "근처 가장 싼 주유소를 찾을게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "급속",
+    "완속",
+    "상관없음"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "충전"
+  }],
+  "ask": "근처 전기차 충전소 빈자리 찾아 줘",
+  "section": "한국 생활 필수",
+  "title": "근처 전기차 충전소 빈자리를 볼게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "어른",
+    "아이(소아)"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "누가"
+  }],
+  "ask": "지금 갈 수 있는 응급실 찾아 줘",
+  "section": "한국 생활 필수",
+  "title": "지금 받아 주는 응급실을 찾을게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "목적지"
+  }],
+  "ask": "고속도로 지금 막히는지 알려 줘",
+  "section": "한국 생활 필수",
+  "title": "고속도로 막히는 구간을 알려 줄게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "설",
+     "추석"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "명절"
+   },
+   {
+    "opts": [
+     "경부선",
+     "호남선",
+     "전라선",
+     "강릉선",
+     "상관없음"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "노선"
+   }
+  ],
+  "ask": "명절 기차표 예매 열리는 날 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "명절 기차표 예매일을 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "결혼식",
+     "장례식",
+     "돌잔치",
+     "개업"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "경조사"
+   },
+   {
+    "opts": [
+     "직장 동료",
+     "친한 친구",
+     "친척",
+     "지인"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "사이"
+   },
+   {
+    "opts": [
+     "직접 가요",
+     "못 가요"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "참석"
+   }
+  ],
+  "ask": "축의금 얼마 내야 할지 알려 줘",
+  "section": "한국 생활 필수",
+  "title": "경조사비와 봉투 문구를 챙길게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "월세 살아요",
+    "부양가족 있어요",
+    "기부했어요",
+    "해당 없음"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "해당하는 것"
+  }],
+  "ask": "연말정산 미리 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "연말정산에서 놓친 공제를 챙길게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "전부 차례로",
+    "휴면예금·계좌",
+    "보험금",
+    "통신비 환급",
+    "건강보험 환급금",
+    "세금 환급금"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "먼저 볼 것"
+  }],
+  "ask": "숨은 내 돈 찾아 줘",
+  "section": "한국 생활 필수",
+  "title": "잠자는 내 돈을 찾을게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "교통 과태료·범칙금",
+    "하이패스 미납",
+    "주정차 위반"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "무엇"
+  }],
+  "ask": "내 과태료 범칙금 확인해 줘",
+  "section": "한국 생활 필수",
+  "title": "밀린 과태료·범칙금이 있는지 볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "검사 만료일"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "보험 만기일"
+   }
+  ],
+  "ask": "자동차 검사랑 보험 만기 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "자동차 검사와 보험 만기를 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "운전면허",
+     "여권",
+     "둘 다"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무엇"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "만료일"
+   }
+  ],
+  "ask": "운전면허 갱신이랑 여권 만료 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "운전면허 갱신·여권 만료를 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "주민등록등본",
+     "주민등록초본",
+     "가족관계증명서",
+     "건강보험 자격득실확인서",
+     "소득금액증명",
+     "납세증명서"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "서류"
+   },
+   {
+    "opts": [
+     "온라인 발급(PDF)",
+     "프린터 출력"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "받는 방법"
+   }
+  ],
+  "ask": "주민등록등본 발급 도와줘",
+  "section": "한국 생활 필수",
+  "title": "등본·초본 같은 서류 발급을 도울게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "이사 날짜"
+   },
+   {
+    "opts": [
+     "전세",
+     "월세",
+     "자가"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "집"
+   }
+  ],
+  "ask": "이사 전입신고 확정일자 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "이사할 때 전입신고·확정일자를 챙길게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "글"
+  }],
+  "ask": "맞춤법 검사해 줘",
+  "section": "한국 생활 필수",
+  "title": "맞춤법과 띄어쓰기를 고칠게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "약 이름"
+  }],
+  "ask": "이 약 같이 먹어도 되는지 봐 줘",
+  "section": "한국 생활 필수",
+  "title": "이 약 같이 먹어도 되는지 볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "SKT",
+     "KT",
+     "LG U+",
+     "알뜰폰"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "통신사"
+   },
+   {
+    "opts": [
+     "3만 원 이하",
+     "3~5만 원",
+     "5~8만 원",
+     "8만 원 이상"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "한 달 요금"
+   },
+   {
+    "opts": [
+     "많이 써요",
+     "보통",
+     "거의 안 써요"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "데이터"
+   }
+  ],
+  "ask": "통신비 줄일 방법 찾아 줘",
+  "section": "한국 생활 필수",
+  "title": "통신비 줄일 방법을 찾을게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "15회 미만",
+     "15~30회",
+     "30~50회",
+     "50회 이상"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "한 달 이용"
+   },
+   {
+    "opts": [
+     "서울 안",
+     "서울↔경기·인천",
+     "그 밖 지역"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "주로 타는 곳"
+   },
+   {
+    "opts": [
+     "만 19~34세",
+     "만 35~64세",
+     "만 65세 이상"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "나이"
+   }
+  ],
+  "ask": "K패스랑 기후동행카드 뭐가 이득인지 계산해 줘",
+  "section": "한국 생활 필수",
+  "title": "교통비 환급 카드를 골라 줄게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "보험사"
+   },
+   {
+    "opts": [
+     "통원",
+     "입원",
+     "약값"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "진료"
+   }
+  ],
+  "ask": "실손보험 청구 도와줘",
+  "section": "한국 생활 필수",
+  "title": "실손보험 청구를 도울게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "아이 생년월일"
+  }],
+  "ask": "우리 아이 예방접종 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "아이 예방접종 날짜를 챙길게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "예비군",
+    "민방위"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "무엇"
+  }],
+  "ask": "예비군 민방위 훈련 일정 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "예비군·민방위 훈련 일정을 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "설",
+     "추석"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "명절"
+   },
+   {
+    "opts": [
+     "전부",
+     "선물",
+     "용돈·세뱃돈",
+     "차례상 장보기",
+     "귀성길"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "챙길 것"
+   }
+  ],
+  "ask": "설 추석 명절 준비 챙겨 줘",
+  "section": "한국 생활 필수",
+  "title": "명절 준비를 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "100만 원 이하",
+     "100만~3천만 원",
+     "3천만 원 초과"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "금액"
+   },
+   {
+    "opts": [
+     "계약서·차용증 있음",
+     "이체 내역만 있음",
+     "문자·카톡만 있음"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "증거"
+   }
+  ],
+  "ask": "떼인 돈 받는 방법 도와줘",
+  "section": "한국 생활 필수",
+  "title": "떼인 돈 받는 절차를 도울게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "사업자번호"
+  }],
+  "ask": "이 사업자 믿을 만한지 확인해 줘",
+  "section": "한국 생활 필수",
+  "title": "거래 전에 이 사업자가 믿을 만한지 볼게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": true,
+   "key": "어디 근처"
+  }],
+  "ask": "근처 주차장 찾아 줘",
+  "section": "한국 생활 필수",
+  "title": "근처 주차장을 찾을게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "네이버",
+     "지메일"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "메일"
+   },
+   {
+    "opts": [
+     "목록만 보여 줘",
+     "보여 주고 지우기는 내가 고를게"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어떻게"
+   }
+  ],
+  "ask": "광고 메일 정리해 줘",
+  "section": "메일·계정",
+  "title": "광고 메일을 한 번에 정리해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "네이버",
+     "지메일"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "메일"
+   },
+   {
+    "opts": [
+     "오늘",
+     "이번 주"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "기간"
+   }
+  ],
+  "ask": "중요한 메일만 알려 줘",
+  "section": "메일·계정",
+  "title": "중요한 메일만 골라 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "어떤 메일"
+   },
+   {
+    "opts": [
+     "수락",
+     "정중히 거절",
+     "확인 질문",
+     "직접 적기"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "답장 방향"
+   }
+  ],
+  "ask": "이 메일 답장 써 줘",
+  "section": "메일·계정",
+  "title": "메일 답장 초안을 써 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "숙소",
+     "항공",
+     "식당",
+     "전부"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무슨 예약"
+   },
+   {
+    "opts": [
+     "네이버",
+     "지메일"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "메일"
+   }
+  ],
+  "ask": "내 예약 날짜 맞는지 확인해 줘",
+  "section": "메일·계정",
+  "title": "메일과 일정 속 예약 오류를 찾아 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "가입한 곳 목록부터",
+     "특정 사이트 하나"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어떻게"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "사이트"
+   }
+  ],
+  "ask": "안 쓰는 사이트 탈퇴 도와줘",
+  "section": "메일·계정",
+  "title": "안 쓰는 사이트 탈퇴를 도와 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "결제 문자",
+    "메일 영수증",
+    "둘 다"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디서 찾을까요"
+  }],
+  "ask": "잊고 있던 구독 찾아서 해지 도와줘",
+  "section": "메일·계정",
+  "title": "잊고 있던 구독을 찾아 해지·환불을 도와 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "ChatGPT",
+    "제미나이",
+    "클로드",
+    "기타"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어느 AI"
+  }],
+  "ask": "다른 AI에 있는 내 정보 옮겨 줘",
+  "section": "메일·계정",
+  "title": "다른 AI가 알던 내 정보를 옮겨 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "신발",
+     "상의",
+     "하의",
+     "반지·기타"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무엇"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "사이즈"
+   }
+  ],
+  "ask": "내 사이즈 기억해 줘",
+  "section": "메일·계정",
+  "title": "저에 대해 기억해 둘 걸 저장해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "06:30",
+     "07:00",
+     "07:30",
+     "08:00"
+    ],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   },
+   {
+    "opts": [
+     "날씨·일정",
+     "날씨·일정·뉴스",
+     "날씨·일정·뉴스·환율"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "넣을 것"
+   }
+  ],
+  "ask": "매일 아침 브리핑 해 줘",
+  "section": "일정·알림",
+  "title": "매일 아침 오늘 챙길 것을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "관심 주제"
+   },
+   {
+    "opts": [
+     "07:00",
+     "08:00",
+     "09:00"
+    ],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   }
+  ],
+  "ask": "매일 아침 관심 뉴스 요약해 줘",
+  "section": "일정·알림",
+  "title": "관심 분야 뉴스만 골라 요약해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "방금 첨부한 사진",
+     "갤러리 최근 사진"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "사진"
+   },
+   {
+    "opts": [
+     "하루 전",
+     "1시간 전",
+     "없음"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "알림"
+   }
+  ],
+  "ask": "이 캡처 일정 캘린더에 넣어 줘",
+  "section": "일정·알림",
+  "title": "문자·캡처 속 일정을 캘린더에 넣어 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "오늘",
+    "이번 주",
+    "다음 주"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "기간"
+  }],
+  "ask": "이번 주 일정 정리해 줘",
+  "section": "일정·알림",
+  "title": "오늘·이번 주 일정을 정리해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "할 일"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   }
+  ],
+  "ask": "정한 시간에 할 일 알려 줘",
+  "section": "일정·알림",
+  "title": "잊지 않게 정한 때에 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "할 일"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": true,
+    "key": "기한"
+   }
+  ],
+  "ask": "할 일 추가해 줘",
+  "section": "일정·알림",
+  "title": "할 일을 모아 두고 챙겨 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "습관"
+   },
+   {
+    "opts": [
+     "07:00",
+     "12:30",
+     "19:00",
+     "21:00"
+    ],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   },
+   {
+    "opts": [
+     "매일",
+     "평일",
+     "주말"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "요일"
+   }
+  ],
+  "ask": "매일 운동 습관 챙겨 줘",
+  "section": "일정·알림",
+  "title": "만들고 싶은 습관을 매일 챙겨 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "목표"
+   },
+   {
+    "opts": [
+     "1개월",
+     "3개월",
+     "6개월"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "기간"
+   }
+  ],
+  "ask": "목표 세워 줘",
+  "section": "일정·알림",
+  "title": "목표를 세우고 진행을 기록해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "08:00",
+     "08:30",
+     "09:00",
+     "10:00"
+    ],
+    "kind": "time",
+    "optional": false,
+    "key": "출근 시각"
+   },
+   {
+    "opts": [
+     "날씨·교통",
+     "날씨·교통·일정"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "넣을 것"
+   }
+  ],
+  "ask": "출근 루틴 만들어 줘",
+  "section": "일정·알림",
+  "title": "자주 하는 일을 루틴으로 묶어 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "누구"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "생일"
+   }
+  ],
+  "ask": "가족 생일 챙겨 줘",
+  "section": "일정·알림",
+  "title": "가족·지인 기념일을 챙겨 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "06:30",
+     "07:00",
+     "07:30"
+    ],
+    "kind": "time",
+    "optional": false,
+    "key": "알려 줄 시각"
+   },
+   {
+    "opts": [
+     "지금 있는 곳",
+     "집 근처",
+     "회사 근처"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어디"
+   }
+  ],
+  "ask": "비 오면 아침에 알려 줘",
+  "section": "일정·알림",
+  "title": "비 오기 전에 우산을 챙기라고 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "물건"
+  }],
+  "ask": "이 물건 최저가 찾아 줘",
+  "section": "쇼핑",
+  "title": "사고 싶은 물건을 최저가로 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "물건"
+  }],
+  "ask": "쿠팡에서 물건 찾아서 담아 줘",
+  "section": "쇼핑",
+  "title": "쿠팡에서 물건을 찾아 장바구니에 담아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "물건"
+  }],
+  "ask": "지난번 산 물건 다시 주문해 줘",
+  "section": "쇼핑",
+  "title": "지난번 산 걸 다시 주문해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "물건"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "원하는 가격"
+   }
+  ],
+  "ask": "이 물건 가격 내려가면 알려 줘",
+  "section": "쇼핑",
+  "title": "원하는 가격으로 떨어지면 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "물건"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "최대 가격"
+   }
+  ],
+  "ask": "당근에서 매물 찾아 줘",
+  "section": "쇼핑",
+  "title": "당근에서 좋은 매물을 찾아 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "방금 첨부한 사진",
+     "갤러리 최근 사진"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "사진"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "최대 가격"
+   }
+  ],
+  "ask": "이 사진이랑 비슷한 옷 찾아 줘",
+  "section": "쇼핑",
+  "title": "사진과 비슷한 옷을 찾아 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "사이즈"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "브랜드"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "최대 가격"
+   }
+  ],
+  "ask": "내 사이즈로 운동화 찾아 줘",
+  "section": "쇼핑",
+  "title": "내 사이즈로 신발·옷을 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "물건"
+  }],
+  "ask": "다이소에서 물건 찾아 줘",
+  "section": "쇼핑",
+  "title": "다이소몰에서 생활용품을 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": true,
+   "key": "송장 번호"
+  }],
+  "ask": "내 택배 어디쯤 왔는지 알려 줘",
+  "section": "쇼핑",
+  "title": "택배가 어디쯤 왔는지 지켜봐 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "메뉴"
+  }],
+  "ask": "배달 음식 비교해 줘",
+  "section": "쇼핑",
+  "title": "배달 메뉴와 가격을 비교해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "갤러리 사진",
+    "카카오톡 선물함"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디서"
+  }],
+  "ask": "내 기프티콘 정리해 줘",
+  "section": "쇼핑",
+  "title": "남은 기프티콘을 정리하고 기한 전에 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "물건"
+   },
+   {
+    "opts": [
+     "5점",
+     "4점",
+     "3점",
+     "2점",
+     "1점"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "별점"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "한마디 느낌"
+   }
+  ],
+  "ask": "이 물건 후기 써 줘",
+  "section": "쇼핑",
+  "title": "구매 후기 초안을 써 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "네이버",
+    "G마켓",
+    "전부"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디"
+  }],
+  "ask": "오늘 출석 이벤트 챙겨 줘",
+  "section": "쇼핑",
+  "title": "출석 체크·이벤트 응모를 챙겨 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "나이"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "사는 곳"
+   },
+   {
+    "opts": [
+     "직장인",
+     "자영업",
+     "학생",
+     "구직 중",
+     "육아 중",
+     "어르신"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "상황"
+   }
+  ],
+  "ask": "내가 받을 수 있는 정부 혜택 찾아 줘",
+  "section": "혜택·돈",
+  "title": "내가 받을 수 있는 정부 혜택을 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "직장인",
+    "자영업",
+    "프리랜서"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "나는"
+  }],
+  "ask": "이번 달 세금 신고 기한 알려 줘",
+  "section": "혜택·돈",
+  "title": "세금 신고 기한과 방법을 챙겨 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "1인",
+     "맞벌이",
+     "홑벌이"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "가구"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "작년 소득"
+   }
+  ],
+  "ask": "근로장려금 받을 수 있는지 확인해 줘",
+  "section": "혜택·돈",
+  "title": "근로장려금·환급금을 확인해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "결제 문자",
+    "가계부 기록",
+    "둘 다"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디서"
+  }],
+  "ask": "매달 나가는 돈 정리해 줘",
+  "section": "혜택·돈",
+  "title": "새는 구독과 고정 지출을 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "이번 달",
+    "지난달"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "기간"
+  }],
+  "ask": "이번 달 지출 정리해 줘",
+  "section": "혜택·돈",
+  "title": "이번 달 어디에 얼마 썼는지 정리해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "방금 첨부한 사진",
+    "갤러리 최근 사진"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "사진"
+  }],
+  "ask": "이 영수증 정리해 줘",
+  "section": "혜택·돈",
+  "title": "영수증 사진으로 가계부를 써 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "누구"
+   },
+   {
+    "opts": [
+     "결혼",
+     "장례",
+     "돌잔치",
+     "생일"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무슨 일"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "금액"
+   }
+  ],
+  "ask": "경조사비 기록해 줘",
+  "section": "혜택·돈",
+  "title": "경조사비를 기록해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "종목"
+  }],
+  "ask": "관심 종목 시세 알려 줘",
+  "section": "혜택·돈",
+  "title": "관심 종목과 코인 시세를 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "달러",
+     "엔",
+     "유로",
+     "위안"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "통화"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "금액"
+   }
+  ],
+  "ask": "환율 알려 줘",
+  "section": "혜택·돈",
+  "title": "환율을 알려 드리고 계산해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "종목"
+   },
+   {
+    "opts": [
+     "3%",
+     "5%",
+     "10%"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "기준"
+   }
+  ],
+  "ask": "관심 종목 크게 움직이면 알려 줘",
+  "section": "혜택·돈",
+  "title": "관심 종목이 크게 움직이면 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "금값·코스피",
+    "코스피·코스닥",
+    "금·은"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "볼 것"
+  }],
+  "ask": "오늘 금값이랑 코스피 알려 줘",
+  "section": "혜택·돈",
+  "title": "금값·유가·코스피를 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "비트코인",
+    "이더리움",
+    "리플"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "코인"
+  }],
+  "ask": "비트코인 시세랑 뉴스 알려 줘",
+  "section": "혜택·돈",
+  "title": "코인 시세와 코인 뉴스를 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "물건"
+  }],
+  "ask": "물건 가격 흐름 알려 줘",
+  "section": "혜택·돈",
+  "title": "인기 상품 가격 흐름을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "출발"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "도착"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "인원"
+   }
+  ],
+  "ask": "항공권 최저가 찾아 줘",
+  "section": "여행",
+  "title": "항공권 최저가를 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "편명"
+  }],
+  "ask": "내 비행기 지연되는지 봐 줘",
+  "section": "여행",
+  "title": "비행기 편이 제시간에 뜨는지 지켜봐 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "지금 있는 곳",
+    "인천공항",
+    "김포공항"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디"
+  }],
+  "ask": "지금 내 위를 나는 비행기 보여 줘",
+  "section": "여행",
+  "title": "지금 하늘의 비행기를 지도로 보여 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "체크인"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "박"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "인원"
+   }
+  ],
+  "ask": "숙소 찾아 줘",
+  "section": "여행",
+  "title": "숙소를 찾아 비교해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "나라"
+  }],
+  "ask": "여행 갈 나라 경보 알려 줘",
+  "section": "여행",
+  "title": "가려는 나라의 여행 경보를 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "인천 1터미널",
+    "인천 2터미널",
+    "김포"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "공항"
+  }],
+  "ask": "공항 출국장 혼잡 알려 줘",
+  "section": "여행",
+  "title": "공항 가는 길과 붐비는 시간을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "어디"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "기간"
+   }
+  ],
+  "ask": "여행 일정 짜 줘",
+  "section": "여행",
+  "title": "여행 일정을 짜 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [
+     "혼자",
+     "연인",
+     "아이",
+     "친구",
+     "부모님"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "누구랑"
+   },
+   {
+    "opts": [
+     "상관없음",
+     "실내",
+     "실외"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "실내·실외"
+   }
+  ],
+  "ask": "이번 주말 갈 만한 곳 찾아 줘",
+  "section": "여행",
+  "title": "이번 주말 갈 만한 곳을 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "어디"
+  }],
+  "ask": "예약 열리는 날 알려 줘",
+  "section": "여행",
+  "title": "예약이 빨리 차는 곳의 오픈 날을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "인천 1터미널",
+     "인천 2터미널",
+     "김포"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "공항"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   }
+  ],
+  "ask": "공항 주차 자리 남았는지 봐 줘",
+  "section": "여행",
+  "title": "인천공항 주차 남은 자리를 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "타는 곳"
+   },
+   {
+    "opts": [
+     "인천 1터미널",
+     "인천 2터미널",
+     "김포"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "공항"
+   }
+  ],
+  "ask": "공항버스 시간표 알려 줘",
+  "section": "여행",
+  "title": "공항 리무진·공항버스를 찾아 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "인천 1터미널",
+     "인천 2터미널",
+     "김포"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "공항"
+   },
+   {
+    "opts": [
+     "달러",
+     "엔",
+     "유로"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "통화"
+   }
+  ],
+  "ask": "공항 환전소 찾아 줘",
+  "section": "여행",
+  "title": "공항 환전소와 환율을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [
+     "맛집",
+     "카페",
+     "볼거리",
+     "전부"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무엇"
+   }
+  ],
+  "ask": "가 볼 만한 곳 찾아 줘",
+  "section": "여행",
+  "title": "가 볼 만한 관광지·맛집·쇼핑을 찾아 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "출발"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "도착"
+   }
+  ],
+  "ask": "항공권 가격 흐름 알려 줘",
+  "section": "여행",
+  "title": "인천발 항공권 가격 흐름을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "place",
+    "optional": false,
+    "key": "식당"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "인원"
+   }
+  ],
+  "ask": "식당 예약해 줘",
+  "section": "예약·이동",
+  "title": "식당을 찾아서 예약까지 도와 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "place",
+    "optional": false,
+    "key": "미용실"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   },
+   {
+    "opts": [
+     "커트",
+     "펌",
+     "염색"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "시술"
+   }
+  ],
+  "ask": "미용실 예약해 줘",
+  "section": "예약·이동",
+  "title": "미용실·네일 예약을 도와 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "출발"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "도착"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [
+     "오전",
+     "오후",
+     "저녁",
+     "상관없음"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "시간대"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "인원"
+   }
+  ],
+  "ask": "기차표 찾아 줘",
+  "section": "예약·이동",
+  "title": "기차 시간표를 찾아 예매 화면까지 열어 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "출발"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "도착"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   }
+  ],
+  "ask": "고속버스 시간표 찾아 줘",
+  "section": "예약·이동",
+  "title": "고속·시외버스를 찾아 예매를 도와 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "회사 위치"
+   },
+   {
+    "opts": [
+     "대중교통",
+     "자동차"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "이동"
+   }
+  ],
+  "ask": "회사까지 가장 빠른 길 알려 줘",
+  "section": "예약·이동",
+  "title": "가장 빠른 길을 찾아 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "정류장"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "버스 번호"
+   }
+  ],
+  "ask": "우리 집 앞 버스 언제 와",
+  "section": "예약·이동",
+  "title": "버스가 언제 오는지 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "영화"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   }
+  ],
+  "ask": "영화 시간표 찾아 줘",
+  "section": "예약·이동",
+  "title": "영화 시간표를 찾아 예매를 도와 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "지금 있는 곳",
+     "집 근처",
+     "회사 근처"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어디"
+   },
+   {
+    "opts": [
+     "조용한",
+     "콘센트 있는",
+     "넓은",
+     "디저트 맛있는"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "원하는 것"
+   }
+  ],
+  "ask": "근처 조용한 카페 찾아 줘",
+  "section": "예약·이동",
+  "title": "근처 가 볼 만한 곳을 찾아 지도에 보여 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "지역·단지"
+  }],
+  "ask": "아파트 실거래가 알려 줘",
+  "section": "집·생활",
+  "title": "원하는 조건의 집과 실거래가를 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": true,
+   "key": "동네"
+  }],
+  "ask": "분리수거 날 알려 줘",
+  "section": "집·생활",
+  "title": "분리수거 날을 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": true,
+   "key": "동네"
+  }],
+  "ask": "우리 동네 소식 알려 줘",
+  "section": "집·생활",
+  "title": "우리 동네 소식을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "지금",
+     "오늘",
+     "내일",
+     "이번 주"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "언제"
+   },
+   {
+    "opts": [
+     "지금 있는 곳",
+     "집 근처",
+     "회사 근처"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어디"
+   }
+  ],
+  "ask": "오늘 날씨 어때",
+  "section": "집·생활",
+  "title": "날씨와 미세먼지를 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "날짜만",
+    "날짜와 연차 쓰면 쉬는 날"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "궁금한 것"
+  }],
+  "ask": "다음 연휴 언제야",
+  "section": "집·생활",
+  "title": "공휴일과 연휴를 미리 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "한식",
+     "중식",
+     "일식",
+     "양식",
+     "가볍게",
+     "상관없음"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "끌리는 것"
+   },
+   {
+    "opts": [
+     "지금 있는 곳",
+     "집 근처",
+     "회사 근처"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어디"
+   }
+  ],
+  "ask": "오늘 점심 뭐 먹지",
+  "section": "집·생활",
+  "title": "오늘 뭐 먹을지 골라 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "학교 이름"
+   },
+   {
+    "opts": [
+     "오늘",
+     "내일",
+     "이번 주"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "언제"
+   }
+  ],
+  "ask": "우리 아이 학교 급식 알려 줘",
+  "section": "집·생활",
+  "title": "아이 학교 급식과 학사 일정을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [
+     "행복주택",
+     "국민임대",
+     "전세임대",
+     "전부"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "종류"
+   }
+  ],
+  "ask": "LH 임대 공고 알려 줘",
+  "section": "집·생활",
+  "title": "LH 분양·임대 공고를 골라 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "전체",
+    "경제",
+    "IT",
+    "스포츠",
+    "연예"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "분야"
+  }],
+  "ask": "지금 주요 뉴스 알려 줘",
+  "section": "집·생활",
+  "title": "지금 주요 뉴스를 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "상관없음",
+     "소아과",
+     "이비인후과",
+     "내과",
+     "정형외과",
+     "피부과",
+     "치과",
+     "안과"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "진료과"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "증상"
+   }
+  ],
+  "ask": "지금 문 연 병원 찾아 줘",
+  "section": "건강",
+  "title": "지금 갈 수 있는 병원을 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "지금 있는 곳",
+    "집 근처",
+    "회사 근처"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디"
+  }],
+  "ask": "지금 문 연 약국 찾아 줘",
+  "section": "건강",
+  "title": "문 연 약국과 약 정보를 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "태어난 해"
+  }],
+  "ask": "올해 건강검진 챙겨 줘",
+  "section": "건강",
+  "title": "올해 안 받으면 사라지는 검진을 챙겨 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "07:00",
+     "08:00"
+    ],
+    "kind": "time",
+    "optional": false,
+    "key": "알려 줄 시각"
+   },
+   {
+    "opts": [
+     "지금 있는 곳",
+     "집 근처",
+     "회사 근처"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어디"
+   }
+  ],
+  "ask": "미세먼지 나쁘면 알려 줘",
+  "section": "건강",
+  "title": "공기 나쁜 날 미리 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "주제"
+   },
+   {
+    "opts": [
+     "1쪽",
+     "3쪽",
+     "자세히"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "길이"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "누가 읽나요"
+   }
+  ],
+  "ask": "이 주제로 보고서 써 줘",
+  "section": "일·공부",
+  "title": "보고서·기획서를 써 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "지금 녹음",
+    "녹음 파일 불러오기",
+    "지난 회의록 보기"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어떻게"
+  }],
+  "ask": "회의 녹음 시작해 줘",
+  "section": "일·공부",
+  "title": "회의를 녹음해 회의록을 만들어 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "녹음 파일",
+    "메모 붙여넣기",
+    "방금 대화"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "회의 내용"
+  }],
+  "ask": "오늘 회의 내용 노션에 정리해 줘",
+  "section": "일·공부",
+  "title": "노션에 정리해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "주제"
+   },
+   {
+    "opts": [
+     "친근하게",
+     "정보 위주",
+     "짧게"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "말투"
+   }
+  ],
+  "ask": "이 사진으로 블로그 글 써 줘",
+  "section": "일·공부",
+  "title": "블로그 글을 써 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "영상 주소"
+  }],
+  "ask": "이 유튜브 영상 요약해 줘",
+  "section": "일·공부",
+  "title": "유튜브 영상을 요약해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "기사 주소"
+  }],
+  "ask": "이 기사 요약해 줘",
+  "section": "일·공부",
+  "title": "웹 페이지를 읽고 요약해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "무엇을"
+   },
+   {
+    "opts": [
+     "한 장 요약",
+     "자세히 비교"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "깊이"
+   }
+  ],
+  "ask": "이거 조사해서 정리해 줘",
+  "section": "일·공부",
+  "title": "궁금한 걸 찾아 정리해 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지원 직무"
+   },
+   {
+    "opts": [
+     "한국어",
+     "영어"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "언어"
+   }
+  ],
+  "ask": "면접 연습 같이 해 줘",
+  "section": "일·공부",
+  "title": "외국어 회화 연습을 같이 해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "영어",
+    "일본어",
+    "중국어"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어느 말로"
+  }],
+  "ask": "이 문자 번역해 줘",
+  "section": "일·공부",
+  "title": "번역해서 대신 써 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "10분",
+    "30분",
+    "1시간",
+    "멈출 때까지"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "얼마나"
+  }],
+  "ask": "유튜브 쇼츠 계속 틀어 줘",
+  "section": "즐길 거리",
+  "title": "유튜브 쇼츠를 계속 틀어 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "상관없음",
+     "액션",
+     "코미디",
+     "로맨스",
+     "스릴러",
+     "애니"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "장르"
+   },
+   {
+    "opts": [
+     "극장",
+     "OTT"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어디서"
+   }
+  ],
+  "ask": "주말에 볼 영화 추천해 줘",
+  "section": "즐길 거리",
+  "title": "볼 만한 영화·드라마와 볼 수 있는 OTT를 찾아 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "작품"
+  }],
+  "ask": "새 시즌 나오면 알려 줘",
+  "section": "즐길 거리",
+  "title": "보는 작품의 새 시즌을 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "가수"
+  }],
+  "ask": "좋아하는 가수 일정 알려 줘",
+  "section": "즐길 거리",
+  "title": "좋아하는 가수 일정과 티켓 오픈을 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "팀"
+  }],
+  "ask": "응원하는 팀 경기 알려 줘",
+  "section": "즐길 거리",
+  "title": "응원하는 팀 경기와 결과를 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "생년월일"
+  }],
+  "ask": "오늘 운세 봐 줘",
+  "section": "즐길 거리",
+  "title": "오늘의 심리테스트·타로·운세를 봐 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "내보내기 파일 있음",
+    "파일 받는 법부터"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "파일"
+  }],
+  "ask": "인스타 맞팔 정리해 줘",
+  "section": "즐길 거리",
+  "title": "인스타 팔로워를 정리해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "영상 주소"
+  }],
+  "ask": "이 영상 저장해 줘",
+  "section": "즐길 거리",
+  "title": "영상을 저장해 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "KBO",
+    "K리그",
+    "EPL",
+    "MLB",
+    "NBA"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "리그"
+  }],
+  "ask": "리그 순위 보여 줘",
+  "section": "즐길 거리",
+  "title": "실시간 경기 점수와 리그 순위를 보여 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "한국",
+    "미국"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디"
+  }],
+  "ask": "요즘 박스오피스 알려 줘",
+  "section": "즐길 거리",
+  "title": "요즘 극장 흥행작과 평점을 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "넷플릭스",
+    "티빙",
+    "디즈니+",
+    "쿠팡플레이"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "서비스"
+  }],
+  "ask": "OTT 인기 순위 알려 줘",
+  "section": "즐길 거리",
+  "title": "OTT별 인기 순위를 알려 드릴게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": true,
+   "key": "가수"
+  }],
+  "ask": "이번 주 음악방송 라인업 알려 줘",
+  "section": "즐길 거리",
+  "title": "가수 새 앨범과 음악방송 출연을 알려 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "관심 분야"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "사는 곳"
+   }
+  ],
+  "ask": "나한테 맞는 체험단 찾아서 신청해 줘",
+  "section": "혜택·포인트",
+  "title": "조건 맞는 무료 체험단만 골라 신청할게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "쓰는 카드·항공사"
+  }],
+  "ask": "사라질 포인트랑 마일리지 챙겨 줘",
+  "section": "혜택·포인트",
+  "title": "사라질 포인트·마일리지를 먼저 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "대한항공",
+     "아시아나",
+     "기타"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "항공사"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "기간"
+   }
+  ],
+  "ask": "안 쌓인 비행 마일리지 사후적립해 줘",
+  "section": "혜택·포인트",
+  "title": "빠진 비행 마일리지를 채울게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "나이"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "사는 곳"
+   },
+   {
+    "opts": [
+     "기초·차상위",
+     "해당 없음",
+     "모름"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "소득"
+   }
+  ],
+  "ask": "내가 받을 문화 에너지 지원 찾아 줘",
+  "section": "혜택·포인트",
+  "title": "받을 수 있는 문화·에너지 지원을 찾을게요."
+ },
+ {
+  "slots": [{
+   "opts": ["네이버쇼핑"],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디"
+  }],
+  "ask": "놓친 한달사용 후기 찾아서 써 줘",
+  "section": "혜택·포인트",
+  "title": "놓친 한달사용 후기를 찾아 포인트를 챙길게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "캡처 사진",
+    "링크",
+    "인스타 저장"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "어디 있나요"
+  }],
+  "ask": "저장해 둔 가 볼 곳 지도로 정리해 줘",
+  "section": "여행 준비",
+  "title": "저장해 둔 가 볼 곳을 지도로 정리할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "편명"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "출발 날짜"
+   },
+   {
+    "opts": [
+     "창가",
+     "복도",
+     "앞쪽"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "원하는 자리"
+   }
+  ],
+  "ask": "내 비행기 체크인 열리면 좋은 자리 챙겨 줘",
+  "section": "여행 준비",
+  "title": "체크인 열리면 좋은 자리를 먼저 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "대한항공",
+     "아시아나"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "항공사"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "노선"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "기간"
+   }
+  ],
+  "ask": "마일리지 보너스 좌석 남은 날 찾아 줘",
+  "section": "여행 준비",
+  "title": "마일리지로 탈 수 있는 날짜를 찾을게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "어디"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "기간"
+   },
+   {
+    "opts": [
+     "혼자",
+     "연인",
+     "가족",
+     "친구"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "누구랑"
+   }
+  ],
+  "ask": "여행 계획 짜고 준비 도와줘",
+  "section": "여행 준비",
+  "title": "여행 계획부터 준비물까지 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "빌릴 곳"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "반납"
+   }
+  ],
+  "ask": "렌터카 원하는 시간에 예약 도와줘",
+  "section": "여행 준비",
+  "title": "렌터카를 원하는 시간에 찾을게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "어디로"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": false,
+    "key": "도착할 시각"
+   },
+   {
+    "opts": [
+     "대중교통",
+     "자동차"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "이동"
+   }
+  ],
+  "ask": "늦지 않게 언제 출발해야 하는지 알려 줘",
+  "section": "여행 준비",
+  "title": "늦지 않게 출발 시각을 계산할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "편명"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   }
+  ],
+  "ask": "비행기 지연 보상 청구 도와줘",
+  "section": "여행 준비",
+  "title": "지연·결항 보상 청구를 도울게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "date",
+   "optional": false,
+   "key": "출국 날짜"
+  }],
+  "ask": "미국 ESTA 공식 사이트로 신청 도와줘",
+  "section": "여행 준비",
+  "title": "미국 ESTA를 공식 사이트로 신청할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "나라"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "항공사"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "출국 날짜"
+   },
+   {
+    "opts": [
+     "강아지",
+     "고양이"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "동물"
+   }
+  ],
+  "ask": "반려동물이랑 해외 가는 준비 챙겨 줘",
+  "section": "여행 준비",
+  "title": "반려동물 해외 동반 준비를 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "숙소"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "요청"
+   }
+  ],
+  "ask": "예약한 숙소에 요청 사항 전해 줘",
+  "section": "여행 준비",
+  "title": "예약한 숙소에 요청 사항을 전할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "결혼식",
+     "장례식"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무슨 일"
+   },
+   {
+    "opts": [
+     "첨부한 사진",
+     "문자에서 찾기"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "초대 내용"
+   }
+  ],
+  "ask": "결혼식 장례식 가는 길이랑 화환 챙겨 줘",
+  "section": "여행 준비",
+  "title": "경조사 가는 길과 화환을 챙길게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "오늘의 운세",
+    "타로",
+    "심리테스트"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "무엇"
+  }],
+  "ask": "오늘의 운세 타로 심리테스트 봐 줘",
+  "section": "즐길 거리",
+  "title": "오늘의 운세·타로·심리테스트를 봐 줄게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "장소"
+   },
+   {
+    "opts": [
+     "주차",
+     "반려견",
+     "둘 다"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "확인할 것"
+   }
+  ],
+  "ask": "가려는 곳 주차랑 반려견 되는지 확인해 줘",
+  "section": "즐길 거리",
+  "title": "갈 곳의 자리·주차·반려견 동반을 확인할게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "팝업 이름"
+  }],
+  "ask": "팝업스토어 예약 열리면 챙겨 줘",
+  "section": "즐길 거리",
+  "title": "팝업스토어 예약 열리는 시각을 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "야영장"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   }
+  ],
+  "ask": "국립공원 야영장 빈자리 나오면 알려 줘",
+  "section": "즐길 거리",
+  "title": "국립공원 야영장 빈자리를 지켜볼게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "첨부한 사진",
+    "번호 직접 적기"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "복권"
+  }],
+  "ask": "내 복권 당첨됐는지 확인해 줘",
+  "section": "즐길 거리",
+  "title": "산 복권 당첨을 확인할게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": false,
+   "key": "가수"
+  }],
+  "ask": "팬사인회 응모 마감 챙겨 줘",
+  "section": "즐길 거리",
+  "title": "팬사인회 응모 마감과 발표를 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "무엇"
+   },
+   {
+    "opts": [
+     "사진처럼",
+     "만화",
+     "수채화",
+     "3D"
+    ],
+    "kind": "choice",
+    "optional": true,
+    "key": "느낌"
+   },
+   {
+    "opts": [
+     "정사각",
+     "세로",
+     "가로"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "모양"
+   }
+  ],
+  "ask": "그림 만들어 줘",
+  "section": "즐길 거리",
+  "title": "말로 설명하면 그림을 만들게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "식당",
+     "미용실",
+     "네일·속눈썹"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "가게 종류"
+   },
+   {
+    "opts": [],
+    "kind": "place",
+    "optional": false,
+    "key": "가게"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "time",
+    "optional": false,
+    "key": "시각"
+   }
+  ],
+  "ask": "꽉 찬 식당 빈자리 나오면 알려 줘",
+  "section": "즐길 거리",
+  "title": "꽉 찬 식당·미용실 빈자리를 지켜볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "인원"
+   }
+  ],
+  "ask": "골프 티타임 찾아 줘",
+  "section": "즐길 거리",
+  "title": "골프 티타임을 찾을게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "스키장"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "가는 날"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "인원"
+   }
+  ],
+  "ask": "스키장 여행 챙겨 줘",
+  "section": "즐길 거리",
+  "title": "스키장·숙소·렌탈·강습을 한 번에 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "상관없음",
+     "액션",
+     "코미디",
+     "로맨스",
+     "스릴러",
+     "다큐"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "장르"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "재밌게 본 작품"
+   }
+  ],
+  "ask": "내 취향 영화 드라마 추천하고 어디서 보는지 알려 줘",
+  "section": "즐길 거리",
+  "title": "취향에 맞는 작품과 볼 곳을 찾을게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "영화"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "count",
+    "optional": false,
+    "key": "인원"
+   }
+  ],
+  "ask": "영화 좋은 자리로 예매해 줘",
+  "section": "즐길 거리",
+  "title": "좋은 자리로 영화 예매를 도울게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "엄마",
+     "아빠"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "누구"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "물어볼 것"
+   }
+  ],
+  "ask": "부모님께 안부 전화 걸어 줘",
+  "section": "가족·지인",
+  "title": "부모님께 안부 전화를 드릴게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "누구"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "할 말"
+   },
+   {
+    "opts": [
+     "문자",
+     "전화"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "방법"
+   }
+  ],
+  "ask": "고맙다는 말 대신 전해 줘",
+  "section": "가족·지인",
+  "title": "고맙다·사랑한다는 말을 대신 전할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "누구"
+   },
+   {
+    "opts": [
+     "이번 주",
+     "이번 주말",
+     "다음 주"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "언제쯤"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "무엇"
+   }
+  ],
+  "ask": "친구랑 약속 잡아 줘",
+  "section": "가족·지인",
+  "title": "만나고 싶은 사람과 약속을 잡을게요."
+ },
+ {
+  "slots": [{
+   "opts": [],
+   "kind": "text",
+   "optional": true,
+   "key": "누구(번호)"
+  }],
+  "ask": "놓친 전화 다시 걸어서 용건 물어봐 줘",
+  "section": "가족·지인",
+  "title": "놓친 전화에 다시 걸어 용건을 물어볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "아이 나이"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   }
+  ],
+  "ask": "아이랑 갈 체험 찾아 줘",
+  "section": "가족·지인",
+  "title": "아이와 갈 체험을 찾아 예약을 도울게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "결혼 날짜"
+   },
+   {
+    "opts": [
+     "처음부터",
+     "예식장",
+     "스드메",
+     "신혼여행"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "지금 할 것"
+   }
+  ],
+  "ask": "결혼 준비 챙겨 줘",
+  "section": "가족·지인",
+  "title": "예식장부터 신혼여행까지 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "엄마",
+     "아빠"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "누구"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "음력 생일"
+   }
+  ],
+  "ask": "부모님 음력 생신 캘린더에 넣어 줘",
+  "section": "가족·지인",
+  "title": "음력 생일을 해마다 양력으로 넣을게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "차종"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "연식"
+   }
+  ],
+  "ask": "내 차 리콜 대상인지 확인해 줘",
+  "section": "집·생활 더",
+  "title": "내 차 리콜·무상수리를 확인할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [
+     "무주택",
+     "유주택"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무주택 여부"
+   },
+   {
+    "opts": [
+     "1인",
+     "신혼부부",
+     "다자녀",
+     "일반"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "가구"
+   }
+  ],
+  "ask": "나한테 맞는 청약 공고 알려 줘",
+  "section": "집·생활 더",
+  "title": "내 조건에 맞는 청약만 골라 알려 줄게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   },
+   {
+    "opts": [
+     "전세",
+     "월세",
+     "매매"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "종류"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "예산"
+   }
+  ],
+  "ask": "조건 맞는 집 찾고 전세사기 위험 봐 줘",
+  "section": "집·생활 더",
+  "title": "조건 맞는 집과 전세사기 위험을 볼게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "차종"
+   },
+   {
+    "opts": [
+     "윈터타이어",
+     "일반 타이어 교체",
+     "보관"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무엇"
+   }
+  ],
+  "ask": "타이어 교체 가격 비교해 줘",
+  "section": "집·생활 더",
+  "title": "윈터타이어 교체·보관 가격을 비교할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "버릴 것"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "사는 구"
+   }
+  ],
+  "ask": "대형폐기물 신청해 줘",
+  "section": "집·생활 더",
+  "title": "가구·가전 버리기를 신청할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "이사",
+     "입주청소",
+     "수리",
+     "인테리어"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "무엇"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "날짜"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "지역"
+   }
+  ],
+  "ask": "이사 견적 여러 곳 비교해 줘",
+  "section": "집·생활 더",
+  "title": "이사·청소·수리 견적을 모아 비교할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "물건"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": false,
+    "key": "잃은 곳"
+   },
+   {
+    "opts": [],
+    "kind": "date",
+    "optional": false,
+    "key": "잃은 날"
+   }
+  ],
+  "ask": "잃어버린 물건 찾아 줘",
+  "section": "집·생활 더",
+  "title": "잃어버린 물건 찾기를 도울게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "수영",
+     "헬스",
+     "요가",
+     "필라테스",
+     "배드민턴"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "종목"
+   },
+   {
+    "opts": [
+     "지금 있는 곳",
+     "집 근처",
+     "회사 근처"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "어디"
+   }
+  ],
+  "ask": "근처 체육센터 강습 신청 챙겨 줘",
+  "section": "건강·행정·공부",
+  "title": "체육센터 강습 등록일을 챙길게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "방금 첨부한 사진",
+     "갤러리 최근 사진"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "사진"
+   },
+   {
+    "opts": [
+     "아침",
+     "점심",
+     "저녁",
+     "간식"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "끼니"
+   }
+  ],
+  "ask": "이 음식 칼로리 기록해 줘",
+  "section": "건강·행정·공부",
+  "title": "음식 사진으로 칼로리를 기록할게요."
+ },
+ {
+  "slots": [{
+   "opts": [
+    "개통 내역 확인",
+    "새 개통 막기"
+   ],
+   "kind": "choice",
+   "optional": false,
+   "key": "무엇부터"
+  }],
+  "ask": "내 명의로 개통된 휴대폰 확인해 줘",
+  "section": "건강·행정·공부",
+  "title": "내 명의로 개통된 휴대폰을 확인할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "영어",
+     "일본어",
+     "중국어"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "언어"
+   },
+   {
+    "opts": [
+     "여행",
+     "면접",
+     "식당 주문",
+     "자유 대화"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "상황"
+   }
+  ],
+  "ask": "외국어 말하기 연습 해 줘",
+  "section": "건강·행정·공부",
+  "title": "외국어 말하기 연습을 할게요."
+ },
+ {
+  "slots": [
+   {
+    "opts": [
+     "갤러리 영상",
+     "갤러리 사진"
+    ],
+    "kind": "choice",
+    "optional": false,
+    "key": "재료"
+   },
+   {
+    "opts": [],
+    "kind": "text",
+    "optional": true,
+    "key": "주제"
+   }
+  ],
+  "ask": "쇼츠 만들어 줘",
+  "section": "건강·행정·공부",
+  "title": "쇼츠를 만들어 올릴 준비를 할게요."
+ }
+]

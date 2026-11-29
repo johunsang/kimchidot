@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play 스토어 빌드(buildType store)에서만 겹쳐 쓰는 매니페스트.
+     Play 정책에 걸리는 권한·서비스를 뺀다. 이유는 docs/store/PLAY-POLICY.md -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- 문자(SEND/READ/RECEIVE_SMS)는 2026-11-21 사용자 지시로 스토어판에도 넣는다. 기본 어시스턴트 앱으로 지정됐을 때만 쓴다(Sms.allowed), Play Console 권한 신고 필요 -->
+    <!-- 사진·영상 전체 읽기 → 사진 선택기(Photo Picker)만 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <!-- 앞 서비스(마이크 "김치야" 대기·영상전화 대기)와 전체 화면 알림은 1차 스토어판에서 뺀다 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" tools:node="remove" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
+
+    <!-- 통화 기록·앱을 닫아도 위치 보기·배터리 절약 예외·정확한 알람·통화 가려내기는 스토어 정책이 엄격해 1차 스토어판에서 뺀다 -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
+
+    <uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove" />
+    <application>
+        <activity android:name=".DialActivity" tools:node="remove" />
+        <activity android:name=".PhoneCallActivity" tools:node="remove" />
+        <receiver android:name=".PhoneCallAction" tools:node="remove" />
+        <service android:name=".KimchiInCallService" tools:node="remove" />
+        <service android:name=".SpamScreen" tools:node="remove" />
+        <receiver android:name=".TestReplyReceiver" tools:node="remove" />
+        <service android:name=".WakeWordService" tools:node="remove" />
+        <!-- ChatGPT 로그인 대기 앞 서비스는 직접 설치판에서만(스토어판은 앞 서비스 권한이 없어 시작하지 않는다) -->
+        <service android:name=".WorkService" tools:node="remove" />
+        <service android:name=".OAuthLoginService" tools:node="remove" />
+        <service android:name=".friends.CallListenService" tools:node="remove" />
+        <!-- 회의 녹음: 앞 서비스 없이 보통 서비스로(화면을 켜 둔 채 녹음) -->
+        <service android:name=".meeting.MeetingRecService" tools:remove="android:foregroundServiceType" />
+    </application>
+</manifest>

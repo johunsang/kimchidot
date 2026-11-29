@@ -1,0 +1,164 @@
+@font-face{font-family:DotMark;src:url(/fonts/dot-wordmark.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#121315;--panel:#1a1b1e;--card:#202125;--line:#34353a;--soft:#aca7a3;--ink:#faf5ed;--red:#e5342b;--ember:#ff725d;--ok:#4ecb8f;--warn:#f0b34a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,select,textarea,a{font:inherit;color:inherit}
+button,select{cursor:pointer}
+a{text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
+
+#app{display:grid;grid-template-columns:280px minmax(0,1fr);height:100dvh}
+.side{display:flex;flex-direction:column;gap:18px;padding:22px 20px;background:var(--panel);border-right:1px solid var(--line);min-height:0}
+.brand{display:flex;align-items:center;gap:10px;font:24px DotMark,sans-serif;white-space:nowrap}
+.brand img{width:32px;height:32px}
+.state{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.state b{display:block;font-size:15px;line-height:1.35}
+.state small{display:block;color:var(--soft);font-size:13px;line-height:1.45;margin-top:3px}
+.led{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:#6b6b70}
+.led.on{background:var(--ok);box-shadow:0 0 0 4px #4ecb8f22}
+.led.wait{background:var(--warn);box-shadow:0 0 0 4px #f0b34a22}
+.led.off{background:var(--red);box-shadow:0 0 0 4px #e5342b22}
+.code{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1px dashed var(--line);border-radius:12px}
+.code small{color:var(--soft);font-size:13px}
+.code b{font:700 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}
+.hint{margin:0;color:var(--soft);font-size:13px;line-height:1.6}
+.sidefoot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+select{background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+select option{background:#222}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-align:center;font-size:14px}
+.ghost:hover{border-color:#5a5b61}
+.ghost.danger{color:var(--ember)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-weight:700}
+
+.main{min-width:0;min-height:0;display:flex;flex-direction:column}
+
+/* 짝 맺기 */
+.pair{flex:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:28px;overflow:auto}
+.paircard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;width:100%;max-width:860px;padding:38px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse 60% 70% at 0% 100%,#e5342b22 0,transparent 70%),var(--panel)}
+.qrwrap{position:relative;width:264px;height:264px;border-radius:18px;background:#fff;padding:14px}
+.qr{width:100%;height:100%}
+.qr svg{display:block;width:100%;height:100%}
+.qrmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;border-radius:18px;background:#fffffff2;color:#222;font-size:14px;font-weight:600}
+.qrmsg:empty{display:none}
+.pairtext h1{margin:0 0 14px;font-size:28px;letter-spacing:-.04em;line-height:1.25}
+.pairtext ol{margin:0 0 16px;padding-left:22px;font-size:16px;line-height:1.9}
+.pairtext ol li::marker{color:var(--ember);font-weight:700}
+.fine{margin:0 0 18px;color:var(--soft);font-size:13.5px}
+
+/* 대화 */
+.chat{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.log{flex:1;min-height:0;overflow-y:auto;padding:28px max(24px,calc((100% - 860px)/2)) 12px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.empty{position:absolute;inset:0 0 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none}
+.empty img{width:64px;height:64px}
+.empty h2{margin:0;font-size:24px;letter-spacing:-.04em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:620px;pointer-events:auto}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 15px;font-size:14px}
+.chip:hover{border-color:var(--ember)}
+.row{display:flex}
+.row.me{justify-content:flex-end}
+.bubble{max-width:min(680px,86%);padding:11px 15px;border-radius:18px;white-space:pre-wrap;font-size:15.5px;line-height:1.65}
+.me .bubble{background:var(--red);color:#fff;border-bottom-right-radius:6px}
+.bot{gap:11px;align-items:flex-start}
+.bot>img{width:30px;height:30px;flex:none;margin-top:3px}
+.botbody{min-width:0;max-width:min(760px,92%);display:flex;flex-direction:column;gap:10px}
+.bot .bubble{max-width:none;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bubble a{color:var(--ember);text-decoration:underline;text-underline-offset:3px}
+.bubble:empty{display:none}
+.status{display:flex;align-items:center;gap:9px;color:var(--soft);font-size:13.5px}
+.status .spin{width:14px;height:14px;border-radius:50%;border:2px solid #55565c;border-top-color:var(--ember);animation:spin .8s linear infinite}
+.status button{margin-left:6px;background:none;border:1px solid var(--line);border-radius:99px;padding:2px 11px;font-size:12.5px;color:var(--soft)}
+.status.err{color:var(--ember)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steps{margin:0;padding:0;list-style:none;color:var(--soft);font-size:13px;display:flex;flex-direction:column;gap:2px}
+.steps li::before{content:"✓ ";color:var(--ok)}
+
+/* 카드 */
+.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.card>h3{margin:0;padding:12px 15px 0;font-size:14px;color:var(--soft);font-weight:600}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line);margin-top:10px;border-top:1px solid var(--line)}
+.card>.items:first-child{margin-top:0;border-top:0}
+.item{display:flex;gap:12px;padding:13px 15px;background:var(--panel);min-width:0}
+a.item:hover{background:#222328}
+.item img{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover;background:#2b2c30}
+.item .t{font-weight:650;font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .p{color:var(--ember);font-weight:700;font-size:15px;margin-top:2px}
+.item .p s{color:var(--soft);font-weight:400;font-size:12.5px;margin-left:6px}
+.item .d{color:var(--soft);font-size:13px;line-height:1.5;margin-top:2px;white-space:pre-wrap}
+.item>div{min-width:0}
+.cardtext{padding:12px 15px;white-space:pre-wrap;font-size:14.5px;line-height:1.7;max-height:420px;overflow:auto}
+.phone{display:flex;gap:12px;align-items:flex-start;padding:13px 15px}
+.phone .t{font-weight:650}
+.phone .d{color:var(--soft);font-size:13.5px;white-space:pre-wrap;margin-top:2px}
+.badge{flex:none;border:1px solid #e5342b88;color:var(--ember);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap;margin-top:1px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 15px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:12px 15px;font-size:14px}
+.kv dt{color:var(--soft)}.kv dd{margin:0}
+
+.composer{display:flex;gap:10px;align-items:flex-end;margin:0 max(24px,calc((100% - 860px)/2)) 22px;padding:9px 9px 9px 16px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.composer:focus-within{border-color:#6a4a45}
+textarea{flex:1;resize:none;border:0;outline:0;background:transparent;font-size:16px;line-height:1.5;max-height:160px;padding:7px 0}
+textarea:focus-visible{outline:0}
+textarea::placeholder{color:#77726e}
+#send{flex:none;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;padding:9px 18px}
+#send:disabled{opacity:.45;cursor:default}
+
+.mobile{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center}
+.mobile img{width:72px;height:72px}
+.mobile h1{margin:0;font-size:24px}
+.mobile p{margin:0;color:var(--soft)}
+
+@media(max-width:820px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .side{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .side .hint,.code{display:none}
+  .state{padding:8px 12px;flex:1;min-width:180px}
+  .sidefoot{margin:0;flex-direction:row}
+  .paircard{grid-template-columns:1fr;justify-items:center;gap:24px;padding:26px}
+}
+@media(prefers-reduced-motion:reduce){.status .spin{animation:none}.log{scroll-behavior:auto}}
+
+/* 폰과 같은 메뉴(대화·해줘·예약) */
+.tabs{display:flex;gap:6px;padding:14px max(24px,calc((100% - 860px)/2)) 0}
+.tab{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 18px;font-size:14.5px;color:var(--soft)}
+.tab:hover{border-color:#5a5b61}
+.tab.on{background:var(--ink);color:#121315;border-color:var(--ink);font-weight:700}
+.page{flex:1;min-height:0;display:flex;flex-direction:column}
+.pagehead{display:flex;align-items:center;gap:14px;padding:22px max(24px,calc((100% - 860px)/2)) 12px}
+.pagehead h1{margin:0;font-size:24px;letter-spacing:-.04em;flex:none}
+.pagehead input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;color:inherit;outline:0}
+.pagehead input:focus{border-color:#6a4a45}
+.pagehead .ghost{margin-left:auto}
+.pagebody{flex:1;min-height:0;overflow-y:auto;padding:4px max(24px,calc((100% - 860px)/2)) 28px}
+.pagebody h2{margin:20px 0 10px;font-size:15px;color:var(--soft);font-weight:600}
+.pagebody.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 26px;align-content:start}
+.dogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.do{display:flex;gap:11px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;min-width:0}
+.do:hover{border-color:var(--ember)}
+.do .e{flex:none;font-size:20px;line-height:1.3}
+.do b{display:block;font-size:14.5px;line-height:1.4}
+.do small{display:block;color:var(--soft);font-size:12.5px;line-height:1.45;margin-top:2px}
+.list{display:flex;flex-direction:column;gap:8px}
+.li{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.li.past{opacity:.55}
+.li .when{flex:none;min-width:86px;font-weight:700;font-size:14px;line-height:1.45}
+.li .when small{display:block;color:var(--soft);font-weight:400;font-size:12.5px}
+.li .what{min-width:0;flex:1;font-size:14.5px;line-height:1.5}
+.li .what small{display:block;color:var(--soft);font-size:13px}
+.li .mini{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:3px 12px;font-size:12.5px;color:var(--soft)}
+.li .mini:hover{border-color:var(--ember);color:var(--ink)}
+.none{color:var(--soft);font-size:14px;padding:6px 2px}
+/* 붙이기·말로 하기 */
+.tool{flex:none;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:12px;background:transparent;color:var(--soft)}
+.tool:hover{background:var(--card);color:var(--ink)}
+.tool.rec{background:var(--red);color:#fff}
+.composer{padding-left:9px}
+.atts{display:flex;flex-wrap:wrap;gap:8px;margin:0 max(24px,calc((100% - 860px)/2)) 8px}
+.att{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:5px 8px 5px 5px;font-size:13px;max-width:240px}
+.att img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att button{border:0;background:transparent;color:var(--soft);font-size:16px;line-height:1;padding:0 2px}
+.me .files{font-size:12.5px;opacity:.85;margin-top:4px}
+.chat.drop::after{content:"";position:absolute;inset:10px;border:2px dashed var(--ember);border-radius:18px;pointer-events:none}
+@media(max-width:820px){.tabs{padding:10px 16px 0}.pagehead{padding:16px 16px 10px}.pagebody{padding:4px 16px 24px}}

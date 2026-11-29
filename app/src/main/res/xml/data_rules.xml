@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 보안 4: 클라우드 백업·기기 이전에서 앱 데이터 전부 제외 -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" /><exclude domain="sharedpref" /><exclude domain="database" /><exclude domain="file" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" /><exclude domain="sharedpref" /><exclude domain="database" /><exclude domain="file" />
+    </device-transfer>
+</data-extraction-rules>

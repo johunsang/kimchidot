@@ -1,0 +1,26 @@
+# 한국형 스킬 중계 서버: k-skill-proxy.nomadamas.org 를 대신한다(2026-11-14 사용자 지시: 의존성 지우기·전부 가져오기)
+name = "kimchi-kskill"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+routes = [{ pattern = "kskill.gimchi.app", custom_domain = true }]
+
+[vars]
+KSKILL_PROXY_NAME = "kimchi-kskill"
+# 앱 서명 키 APP_KEY 는 데이터 서버(kimchi-data)와 같은 값을 넣는다. 없으면 /health 말고는 전부 401
+# 키는 wrangler secret put <이름> 으로 넣는다(값은 _secrets/kimchi/ 에만). 이름 목록은 README.md
+
+# Fastify 는 코드 생성을 써서 Worker 에서 못 돈다 → 필요한 만큼만 하는 대체품으로 바꿔 끼운다
+[alias]
+"fastify" = "./src/fastify-shim.js"
+
+# 호출 제한: 기기마다 분당 60번, IP 마다 분당 120번
+[[ratelimits]]
+name = "LIMIT_DEV"
+namespace_id = "2011"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "LIMIT_IP"
+namespace_id = "2012"
+simple = { limit = 120, period = 60 }

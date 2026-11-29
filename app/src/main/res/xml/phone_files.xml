@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 카메라가 찍은 걸 받는 임시 칸, 옛 폰(안드로이드 9 이하)의 편집 결과 -->
+<paths>
+    <cache-path name="capture" path="capture/" />
+    <cache-path name="video" path="video/" />
+    <external-files-path name="kimchi_media" path="." />
+    <files-path name="friend_media" path="friend_media/" />
+    <files-path name="report_pdfs" path="report_pdfs/" />
+    <files-path name="report_attachments" path="report_attachments/" />
+</paths>

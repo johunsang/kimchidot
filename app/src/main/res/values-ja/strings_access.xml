@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 접근 권한 안내(필수·선택 구분, 원스토어 검증 항목·정보통신망법) -->
+<resources>
+    <string name="ac_title">アプリのアクセス権限</string>
+    <string name="ac_req">必須のアクセス権限</string>
+    <string name="ac_none">なし</string>
+    <string name="ac_opt">任意のアクセス権限</string>
+    <string name="ac_sms">SMS</string>
+    <string name="ac_sms_s">予約のSMS、認証コード、支出の整理</string>
+    <string name="ac_contacts">連絡先</string>
+    <string name="ac_contacts_s">名前で人を探す</string>
+    <string name="ac_cal">カレンダー</string>
+    <string name="ac_cal_s">予定の確認・追加</string>
+    <string name="ac_loc">位置情報</string>
+    <string name="ac_loc_s">天気、周辺検索</string>
+    <string name="ac_mic">マイク</string>
+    <string name="ac_mic_s">音声で頼む、会議の録音</string>
+    <string name="ac_cam">カメラ・写真</string>
+    <string name="ac_cam_s">写真で質問する</string>
+    <string name="ac_notif">通知</string>
+    <string name="ac_notif_s">通知を送る</string>
+    <string name="ac_foot">任意の権限は使うときに確認します。許可しなくてもキムチドットを使えます。</string>
+</resources>

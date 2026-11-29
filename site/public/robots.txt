@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dl/
+Disallow: /pc/
+
+Sitemap: https://gimchi.app/sitemap.xml

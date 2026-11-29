@@ -1,0 +1,12 @@
+Kimchi Dot (김치닷)
+Copyright 2026 TENMILES Inc.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party software:
+
+- k-skill (https://github.com/NomaDamas/k-skill), MIT License.
+  Vendored under kskill-api/vendor/ (see kskill-api/vendor/LICENSE and README.txt).
+
+The names "김치닷", "Kimchi Dot" and the logo are trademarks of TENMILES Inc.
+The license does not grant permission to use them for a modified version.

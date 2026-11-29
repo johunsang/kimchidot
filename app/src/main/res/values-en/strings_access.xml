@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 접근 권한 안내(필수·선택 구분, 원스토어 검증 항목·정보통신망법) -->
+<resources>
+    <string name="ac_title">App permissions</string>
+    <string name="ac_req">Required permissions</string>
+    <string name="ac_none">None</string>
+    <string name="ac_opt">Optional permissions</string>
+    <string name="ac_sms">Text messages</string>
+    <string name="ac_sms_s">Booking texts, verification codes, spending summaries</string>
+    <string name="ac_contacts">Contacts</string>
+    <string name="ac_contacts_s">Find people by name</string>
+    <string name="ac_cal">Calendar</string>
+    <string name="ac_cal_s">View and add events</string>
+    <string name="ac_loc">Location</string>
+    <string name="ac_loc_s">Weather and nearby places</string>
+    <string name="ac_mic">Microphone</string>
+    <string name="ac_mic_s">Voice requests, meeting recording</string>
+    <string name="ac_cam">Camera and photos</string>
+    <string name="ac_cam_s">Ask with a photo</string>
+    <string name="ac_notif">Notifications</string>
+    <string name="ac_notif_s">Send you notifications</string>
+    <string name="ac_foot">Optional permissions are asked for when needed. You can use Kimchi Dot without allowing them.</string>
+</resources>

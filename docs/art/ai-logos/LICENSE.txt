@@ -1,0 +1,2 @@
+AI 회사 로고: Lobe Icons (@lobehub/icons-static-svg 1.70.0, MIT 라이선스) https://github.com/lobehub/lobe-icons
+각 로고의 상표는 해당 회사 소유. AI 고르기 버튼에서 회사를 알아보게 하는 용도로만 씀.

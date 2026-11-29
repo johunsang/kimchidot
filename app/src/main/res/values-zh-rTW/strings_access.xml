@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 접근 권한 안내(필수·선택 구분, 원스토어 검증 항목·정보통신망법) -->
+<resources>
+    <string name="ac_title">應用程式存取權限說明</string>
+    <string name="ac_req">必要存取權限</string>
+    <string name="ac_none">無</string>
+    <string name="ac_opt">選用存取權限</string>
+    <string name="ac_sms">簡訊</string>
+    <string name="ac_sms_s">預約簡訊、驗證碼、支出整理</string>
+    <string name="ac_contacts">聯絡人</string>
+    <string name="ac_contacts_s">依姓名尋找聯絡人</string>
+    <string name="ac_cal">日曆</string>
+    <string name="ac_cal_s">查看與新增行程</string>
+    <string name="ac_loc">位置</string>
+    <string name="ac_loc_s">天氣、周邊搜尋</string>
+    <string name="ac_mic">麥克風</string>
+    <string name="ac_mic_s">語音請求、會議錄音</string>
+    <string name="ac_cam">相機與相片</string>
+    <string name="ac_cam_s">用相片提問</string>
+    <string name="ac_notif">通知</string>
+    <string name="ac_notif_s">傳送通知</string>
+    <string name="ac_foot">選用權限會在使用時詢問。不允許也可以使用 Kimchi Dot。</string>
+</resources>
