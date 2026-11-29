@@ -17,13 +17,8 @@ fi
 cd "$OUT"
 rm -rf CLAUDE.md AGENTS.md promo mac docs/promo docs/store docs/research docs/shots docs/demo docs/qa docs/pc-web
 rm -f tools/store_capture.py tools/store_shots.py   # 시험폰 번호가 든 스토어 화면 찍기 도구
-# README 맨 위에 홈페이지 링크(한·영·일)
-python3 - <<'PY'
-s=open("README.md").read().split("\n")
-link="**홈페이지 Homepage ホームページ**: [한국어](https://gimchi.app/?lang=ko) · [English](https://gimchi.app/?lang=en) · [日本語](https://gimchi.app/?lang=ja)"
-if not any("gimchi.app/?lang=ko" in l for l in s): s[1:1]=["",link]
-open("README.md","w").write("\n".join(s))
-PY
+# 공개용 README 는 따로 관리한다(tools/public/README.md). 개발 저장소 README 는 내부용
+cp tools/public/README.md README.md; rm -rf tools/public
 # 시험폰 기기 번호는 자리표시로 바꾼다
 grep -rIlE 'DEVICE_SERIAL' . | while IFS= read -r f; do LC_ALL=C sed -i '' 's/DEVICE_SERIAL/DEVICE_SERIAL/g' "$f"; done
 find docs -maxdepth 1 -name '*.md' ! -name 'DATA-SECURITY.md' ! -name 'DATA-SOURCES.md' ! -name 'KOREA-SERVICES.md' ! -name 'TEST-PLAN.md' -delete
