@@ -2,6 +2,16 @@
 
 **홈페이지 Homepage ホームページ**: [한국어](https://gimchi.app/?lang=ko) · [English](https://gimchi.app/?lang=en) · [日本語](https://gimchi.app/?lang=ja)
 
+<p><img src="site/public/img/shot-1.webp" width="190" alt="김치닷 화면 1"><img src="site/public/img/shot-2.webp" width="190" alt="김치닷 화면 2"><img src="site/public/img/shot-3.webp" width="190" alt="김치닷 화면 3"><img src="site/public/img/shot-4.webp" width="190" alt="김치닷 화면 4"></p>
+
+**영상 Video 動画** (누르면 유튜브에서 재생)
+
+| [<img src="site/public/img/clip-booking.jpg" width="260" alt="예약 모드 · Booking mode · 予約モード">](https://youtu.be/5AW6vQXgv3o) | [<img src="site/public/img/clip-meeting.jpg" width="260" alt="회의록 · Meeting notes · 議事録">](https://youtu.be/cGlO0DsnIbg) | [<img src="site/public/img/clip-foreign.jpg" width="260" alt="한국 생활 · Life in Korea · 韓国生活">](https://youtu.be/qaqRISmvSd4) |
+|:-:|:-:|:-:|
+| [예약 모드 · Booking mode · 予約モード](https://youtu.be/5AW6vQXgv3o) | [회의록 · Meeting notes · 議事録](https://youtu.be/cGlO0DsnIbg) | [한국 생활 · Life in Korea · 韓国生活](https://youtu.be/qaqRISmvSd4) |
+
+[3분 소개 영상 · 3-minute intro · 3分の紹介動画](https://gimchi.app/guide/)
+
 ChatGPT 계정으로 로그인해서 쓰는 **오픈소스 안드로이드 AI 비서 에이전트**.
 말로 맡기면 스스로 검색·정리하고, 전화·문자·일정·알림은 **승인 카드**로 준비해 둡니다.
 카드를 누르기 전에는 아무것도 밖으로 나가지 않습니다.
