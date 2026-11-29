@@ -19,6 +19,26 @@ rm -rf CLAUDE.md AGENTS.md promo mac docs/promo docs/store docs/research docs/sh
 rm -f tools/store_capture.py tools/store_shots.py   # 시험폰 번호가 든 스토어 화면 찍기 도구
 # 공개용 README 는 따로 관리한다(tools/public/README.md). 개발 저장소 README 는 내부용
 cp tools/public/README.md README.md; rm -rf tools/public
+# 전체 부탁 목록은 홈페이지 안내 페이지(site/public/guide/index.html)에서 뽑아 넣는다
+python3 - <<'PY'
+import re,html
+g=open("site/public/guide/index.html").read()
+out=[]
+for m in re.finditer(r"<details><summary>(.*?)</summary>(.*?)</details>",g,re.S):
+    title=html.unescape(re.sub(r"<[^>]+>"," ",m.group(1))); title=re.sub(r"\s+"," ",title).strip()
+    items=[]
+    for a in re.findall(r"<article>(.*?)</article>",m.group(2),re.S):
+        st=re.search(r"<strong>(.*?)</strong>",a,re.S); ask=re.search(r"<p class=\"ask\">(.*?)</p>",a,re.S); desc=re.search(r"<p>(.*?)</p>",a,re.S)
+        items.append((st.group(1) if st else "", desc.group(1) if desc else "", ask.group(1) if ask else ""))
+    out.append(f"<details><summary><b>{title}</b></summary>\n\n| 부탁 | 하는 일 |\n|---|---|")
+    for st,desc,ask in items:
+        c=lambda x: html.unescape(re.sub(r"<[^>]+>","",x)).replace("|","/").strip()
+        out.append(f"| {c(ask)} | {(c(st)+' '+c(desc)).strip()} |")
+    out.append("\n</details>\n")
+r=open("README.md").read()
+assert "<!-- FEATURES -->" in r and out
+open("README.md","w").write(r.replace("<!-- FEATURES -->","\n".join(out)))
+PY
 # 시험폰 기기 번호는 자리표시로 바꾼다
 grep -rIlE 'DEVICE_SERIAL' . | while IFS= read -r f; do LC_ALL=C sed -i '' 's/DEVICE_SERIAL/DEVICE_SERIAL/g' "$f"; done
 find docs -maxdepth 1 -name '*.md' ! -name 'DATA-SECURITY.md' ! -name 'DATA-SOURCES.md' ! -name 'KOREA-SERVICES.md' ! -name 'TEST-PLAN.md' -delete
