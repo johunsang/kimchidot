@@ -27,6 +27,7 @@ object PcData {
         "dolist" -> doList(ctx, lang)
         "schedules" -> JSONObject().put("items", schedules(Schedules.all(ctx)))
         "ledger" -> JSONObject().put("on", Shop.on(ctx)).put("items", ledger(Shop.bookings(ctx)))
+        "chongmu" -> com.kekestudio.kimchi.Chongmu.pcData(ctx)
         else -> JSONObject()
     }
 

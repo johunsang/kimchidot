@@ -354,4 +354,8 @@
     <string name="m_assist_open">開啟設定</string>
     <string name="m_status_sec">%1$d秒</string>
     <string name="m_perm_loc_msg">用於天氣、周邊搜尋和路線查詢。位置資訊可能會傳送到天氣與地圖查詢服務，不會儲存在 Kimchi Dot 伺服器上。</string>
+    <string name="ai_need_title">需要先連接 AI</string>
+    <string name="ai_need_text">用免費的 EXAONE 立即開始，或連接您正在使用的 AI。</string>
+    <string name="ai_need_free">連接免費 EXAONE</string>
+    <string name="ai_need_pick">選擇其他 AI</string>
 </resources>

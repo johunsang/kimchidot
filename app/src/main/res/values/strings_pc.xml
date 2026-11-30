@@ -27,4 +27,26 @@
     <string name="pc_close">닫기</string>
     <string name="pc_link_block_title">링크로는 연결하지 않아요</string>
     <string name="pc_link_block_msg">안전을 위해 PC 연결은 내 PC 화면의 QR을 김치닷으로 직접 찍을 때만 해요. 문자나 메신저로 받은 연결 주소라면 누르지 마세요.</string>
+    <string name="pcc_switch">이 PC에서 전화·문자</string>
+    <string name="pcc_on">켜짐</string>
+    <string name="pcc_off">꺼짐</string>
+    <string name="pcc_allow">허용</string>
+    <string name="pcc_ask">%1$s 에서 문자를 읽고 바로 보내고, AI 전화를 걸 수 있게 할까요? 이 PC에서 누르는 것이 곧 승인이 돼요. 믿을 수 있는 내 PC에서만 켜 주세요.</string>
+    <string name="pcc_not_allowed">폰에서 이 PC의 전화·문자를 허용해 주세요(설정 → PC에서 쓰기).</string>
+    <string name="pcc_bad_number">번호를 확인해 주세요.</string>
+    <string name="pcc_empty">보낼 내용이 없어요.</string>
+    <string name="pcc_no_sms">이 폰에서는 김치닷이 문자를 보낼 수 없어요(문자 권한 확인).</string>
+    <string name="pcc_no_aitel">AI 전화가 연결돼 있지 않아요.</string>
+    <string name="pcc_limit">PC에서 보낼 수 있는 한도를 넘었어요. 조금 뒤에 다시 해 주세요.</string>
+    <string name="pcc_sent">보냈어요</string>
+    <string name="pcc_calling">AI가 전화를 걸고 있어요</string>
+    <string name="pcc_dialed">폰에서 전화 화면을 열었어요</string>
+    <string name="pcc_fail">하지 못했어요</string>
+    <string name="pcc_note_sms">%1$s 에서 문자 → %2$s</string>
+    <string name="pcc_note_call">%1$s 에서 AI 전화 → %2$s</string>
+    <string name="pcc_no_call">이 폰에서는 김치닷이 전화를 바로 걸 수 없어요(전화 권한 확인).</string>
+    <string name="pcc_called">폰이 전화를 걸고 있어요</string>
+    <string name="pcc_note_dial">%1$s 에서 전화 → %2$s</string>
+    <string name="pcc_req_title">%1$s 에서 전화·문자를 쓰려고 해요</string>
+    <string name="pcc_req_text">눌러서 「이 PC에서 전화·문자」를 켜 주세요.</string>
 </resources>

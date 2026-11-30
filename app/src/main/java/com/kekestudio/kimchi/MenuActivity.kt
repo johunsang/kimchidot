@@ -54,6 +54,14 @@ class MenuActivity : AppCompatActivity() {
     private fun draw() {
         box.removeAllViews()
         box.addView(text(getString(R.string.m_tab_menu), 28f, c(R.color.ink), true))
+        // 김치총무: 모든 기능을 한눈에(맨 위 큰 칸)
+        box.addView(Ui.hbox(this).apply {
+            background = round(c(R.color.card), dp(20).toFloat(), c(R.color.brand), dp(1)); setPadding(dp(16), dp(16), dp(14), dp(16)); gravity = android.view.Gravity.CENTER_VERTICAL
+            contentDescription = getString(R.string.cm_title); setOnClickListener { open(ChongmuActivity::class.java) }
+            addView(icon(R.drawable.ic5_squares_four, c(R.color.brand)), lp(dp(28), dp(28)).apply { marginEnd = dp(12) })
+            addView(text(getString(R.string.cm_title), 18f, c(R.color.ink), true), lp(0, WRAP, 1f))
+            addView(icon(R.drawable.ic5_caret_right, c(R.color.sub)), lp(dp(18), dp(18)))
+        }, lp(MATCH, WRAP).apply { topMargin = dp(16) })
         group(getString(R.string.m_menu_work), listOfNotNull(
             Tile(R.drawable.ic5_calendar_check, getString(R.string.m_tab_booking), Shop.on(this)) { open(ShopActivity::class.java) },
             Tile(R.drawable.ic5_microphone, getString(R.string.m_menu_meeting)) { open(com.kekestudio.kimchi.meeting.MeetingActivity::class.java) },

@@ -27,4 +27,26 @@
     <string name="pc_close">Close</string>
     <string name="pc_link_block_title">Links cannot connect a PC</string>
     <string name="pc_link_block_msg">For your safety, a PC is connected only when you scan the QR on your own PC screen with Kimchi Dot. If you received this link by text or messenger, do not use it.</string>
+    <string name="pcc_switch">Calls &amp; texts from this PC</string>
+    <string name="pcc_on">On</string>
+    <string name="pcc_off">Off</string>
+    <string name="pcc_allow">Allow</string>
+    <string name="pcc_ask">Let %1$s read your texts, send them right away and place AI calls? A click on this PC counts as your approval. Turn this on only for a PC you trust.</string>
+    <string name="pcc_not_allowed">Allow calls &amp; texts for this PC on your phone (Settings → Use on PC).</string>
+    <string name="pcc_bad_number">Please check the number.</string>
+    <string name="pcc_empty">There is nothing to send.</string>
+    <string name="pcc_no_sms">Kimchi Dot cannot send texts on this phone (check the SMS permission).</string>
+    <string name="pcc_no_aitel">AI calling is not set up.</string>
+    <string name="pcc_limit">The limit for sending from a PC was reached. Please try again later.</string>
+    <string name="pcc_sent">Sent</string>
+    <string name="pcc_calling">The AI is placing the call</string>
+    <string name="pcc_dialed">Opened the dialer on the phone</string>
+    <string name="pcc_fail">Could not do it</string>
+    <string name="pcc_note_sms">Text from %1$s → %2$s</string>
+    <string name="pcc_note_call">AI call from %1$s → %2$s</string>
+    <string name="pcc_no_call">Kimchi Dot cannot place calls on this phone (check the phone permission).</string>
+    <string name="pcc_called">Your phone is placing the call</string>
+    <string name="pcc_note_dial">Call from %1$s → %2$s</string>
+    <string name="pcc_req_title">%1$s wants to use calls &amp; texts</string>
+    <string name="pcc_req_text">Tap to turn on “Calls &amp; texts from this PC”.</string>
 </resources>

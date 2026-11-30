@@ -16,12 +16,11 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
 
     <!-- 통화 기록·앱을 닫아도 위치 보기·배터리 절약 예외·정확한 알람·통화 가려내기는 스토어 정책이 엄격해 1차 스토어판에서 뺀다 -->
-    <uses-permission android:name="android.permission.READ_CALL_LOG" tools:node="remove" />
+    <!-- 통화 기록(READ_CALL_LOG)·전화 걸기(CALL_PHONE)는 직접 설치판에 둔다: PC 에서 내 번호로 바로 걸고 통화 기록을 보려고(2026-11-30 사용자 "문자나 전화도 직접 하게"). 스토어판(src/store)에는 없다 -->
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 
-    <uses-permission android:name="android.permission.CALL_PHONE" tools:node="remove" />
     <!-- 자동 업데이트(SelfUpdate.kt): 새 APK 설치 요청, 안드로이드 12+ 는 두 번째부터 묻지 않고 설치 -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />

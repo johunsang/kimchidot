@@ -137,7 +137,7 @@ site_connect·browser_scroll·마이쿠팡 누르기는 하지 않는다(로그�
         // 여기부터는 사람·때마다 바뀌는 것
         if (ctx.autoMode) sb.append(AUTO)
         if (ExternalChrome.alive(ctx)) sb.append(CHROME)
-        listOf(Goals.promptBlock(ctx), ShopPrefs.promptLine(ctx), Taste.promptBlock(ctx)).filter { it.isNotBlank() }.forEach { sb.append('\n').append(it) }
+        listOf(Goals.promptBlock(ctx), ShopPrefs.promptLine(ctx), Taste.promptBlock(ctx), Chongmu.promptBlock(ctx)).filter { it.isNotBlank() }.forEach { sb.append('\n').append(it) }
         sb.append("\n\"[💡 먼저 추천 …]\"으로 시작하는 부탁은 김치가 스스로 준비하는 추천이다: 되묻지 말고 취향대로 카드까지 끝낸다.")
         // 한국에 사는 외국인(특히 중국인) 사용자: 위 규칙의 한국어 예시를 따라 카드를 한국어로 쓰지 않게 끝에 한 번 더(2026-11-15)
         if (!Lang.isKo(ctx)) sb.append("\n[언어] 이 사용자는 한국에 사는 외국인이다. 말(say)과 카드의 title·subtitle·label·note·버튼 글을 전부 ")

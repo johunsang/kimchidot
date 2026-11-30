@@ -64,6 +64,9 @@ object AiProviders {
         true
     }.getOrDefault(false)
     fun setCurrent(ctx: Context, id: String) = sp(ctx).edit().putString("ai_provider", id).apply()
+    /** 지금 고른 AI 가 쓸 수 있게 연결돼 있는가(GPT: ChatGPT 로그인이나 키, 나머지: 키). 연결 전에는 부탁을 돌리지 않고 연결부터 안내한다 */
+    fun connected(ctx: Context): Boolean = current(ctx).let { id ->
+        if (id == "openai") com.kekestudio.kimchi.Prefs.run { ctx.oauthLoggedIn || ctx.gptKey.isNotEmpty() } else key(ctx, id).isNotEmpty() }
     fun key(ctx: Context, id: String) = SecureBox.get(ctx, "key_$id")
     fun setKey(ctx: Context, id: String, v: String) = SecureBox.put(ctx, "key_$id", v)
     fun model(ctx: Context, id: String) = sp(ctx).getString("model_$id", null)?.takeIf { it.isNotBlank() } ?: ALL.first { it.id == id }.defModel

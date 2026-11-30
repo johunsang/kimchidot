@@ -320,6 +320,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
             "dolist" -> startActivity(Intent(this, DoListActivity::class.java))
             "booking" -> startActivity(Intent(this, ShopActivity::class.java))
             "menu" -> startActivity(Intent(this, MenuActivity::class.java))
+            "chongmu" -> startActivity(Intent(this, ChongmuActivity::class.java))
             "foreign" -> startActivity(Intent(this, ForeignActivity::class.java))
             "onboarding" -> startActivity(Intent(this, OnboardingActivity::class.java).putExtra("preview_noai", true))
             "meeting" -> startActivity(Intent(this, com.kekestudio.kimchi.meeting.MeetingActivity::class.java).apply { i.getStringExtra("meeting_file")?.let { putExtra("test_import", it) } })
@@ -423,6 +424,16 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
         super.onNewIntent(intent); setIntent(intent); testAsk(intent); launchExtras(intent)
         if (intent.getBooleanExtra("open_connections", false)) { intent.removeExtra("open_connections"); showConnections() }
         if (intent.getBooleanExtra("open_drawer", false)) { intent.removeExtra("open_drawer"); showDrawer() }
+        openChongmuSheet(intent)
+    }
+    /** 김치총무 화면에서 넘어온 관리 시트 열기 */
+    private fun openChongmuSheet(i: Intent?) {
+        val w = i?.getStringExtra(ChongmuActivity.EXTRA_SHEET) ?: return
+        i.removeExtra(ChongmuActivity.EXTRA_SHEET)
+        scroll.post { when (w) {
+            "tasks" -> showTasks(); "schedules" -> showSchedules(); "connections" -> showConnections(); "memory" -> showMemory()
+            "phone" -> com.kekestudio.kimchi.phone.PhonePanel(this).show()
+        } }
     }
 
     override fun onDestroy() {
@@ -521,6 +532,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
         friendHandler.removeCallbacks(friendLoop); friendHandler.post(friendLoop)
         runCatching { checkLoginsLost() }
         if (intent?.getBooleanExtra("open_connections", false) == true) { intent.removeExtra("open_connections"); showConnections() }
+        openChongmuSheet(intent)
         // 💛 내 취향 화면 열기 · 먼저 추천 알림을 열었으면 그 종류는 '받아들임'(무시 횟수 0) · 1시간마다 먼저 추천
         if (intent?.getBooleanExtra("open_taste", false) == true) { intent.removeExtra("open_taste"); startActivity(Intent(this, TasteActivity::class.java)) }
         intent?.getStringExtra("nudge_kind")?.let { intent.removeExtra("nudge_kind"); TasteNudge.accepted(this, it) }
@@ -1354,6 +1366,8 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
 
     private fun send(s: String, solo: Boolean = false, selectedSkill: String? = null, title: String = "", queued: WaitingAsk? = null) {
         hideKb()
+        // AI 가 연결돼 있지 않으면 부탁을 돌리지 않고 연결부터 안내한다(쓴 글은 입력칸에 그대로 둔다)
+        if (!TestFlags.dry && !AiProviders.connected(this)) { needAi(s); return }
         Lang.talkFrom(this, s)
         val item = queued ?: WaitingAsk(s, solo, selectedSkill, title)
         val requestTime = maxOf(System.currentTimeMillis(), (msgs.lastOrNull { it.role == "user" }?.ts ?: 0L) + 1)
@@ -2916,6 +2930,19 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
     }
 
     /** AI 가 연결돼 있고 처음 설정을 아직 안 했으면 비서가 하나씩 안내를 시작한다(SetupGuide) */
+    private var needAiShown = false
+    /** AI 연결 안내: 무료 엑사원으로 바로 시작하거나 다른 AI 를 고른다. 여러 번 겹쳐 뜨지 않게 한다 */
+    private fun needAi(typed: String) {
+        if (input.text.isNullOrBlank()) { input.setText(typed); input.setSelection(input.text.length) }
+        if (needAiShown || isFinishing) return
+        needAiShown = true
+        androidx.appcompat.app.AlertDialog.Builder(this).setTitle(getString(R.string.ai_need_title)).setMessage(getString(R.string.ai_need_text))
+            .setPositiveButton(getString(R.string.ai_need_free)) { _, _ -> AiProviders.setCurrent(this, "exaone"); startExaoneSetup() }
+            .setNeutralButton(getString(R.string.ai_need_pick)) { _, _ -> startActivity(Intent(this, AiModelActivity::class.java)) }
+            .setNegativeButton(getString(R.string.m_cancel), null)
+            .setOnDismissListener { needAiShown = false }.show()
+    }
+
     private fun maybeStartSetup() {
         val ready = com.kekestudio.kimchi.Prefs.run { onboarded } && !ExaoneSetup.running &&
             (com.kekestudio.kimchi.Prefs.run { oauthLoggedIn || gptKey.isNotEmpty() } || AiProviders.ALL.any { it.id != "openai" && AiProviders.key(this, it.id).isNotEmpty() })

@@ -116,4 +116,18 @@ class AiKeyEasyTest {
         // 다시 복사해도 더는 묻지 않는다(기다리기가 끝남)
         copy(real); assertNull(find(ctx.tr(R.string.ak_yes), 2500))
     }
+
+    @Test fun 키가_없는_AI는_연결되지_않은_것으로_보고_예약_작업은_돌리지_않는다() {
+        val msgsBefore = Store(ctx).messages().size
+        AiProviders.setCurrent(ctx, "gemini"); AiProviders.setKey(ctx, "gemini", "")
+        assertFalse(AiProviders.connected(ctx))
+        // 브리핑·예약 작업: 대화에 같은 안내를 쌓지 않는다
+        val r = Routines.runPrompt(ctx, "☀️", "오늘 날씨 알려 줘", 7399)
+        assertEquals(ctx.tr(R.string.ai_need_title), r.say)
+        assertEquals("대화에 아무것도 더하지 않는다", msgsBefore, Store(ctx).messages().size)
+        Routines.runPrompt(ctx, "☀️", "오늘 날씨 알려 줘", 7399)
+        assertEquals(msgsBefore, Store(ctx).messages().size)
+        AiProviders.setKey(ctx, "gemini", "AIza" + "x".repeat(35)); assertTrue(AiProviders.connected(ctx))
+        inst.targetContext.getSystemService(android.app.NotificationManager::class.java).cancel(7301)
+    }
 }

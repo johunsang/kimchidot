@@ -27,4 +27,26 @@
     <string name="pc_close">關閉</string>
     <string name="pc_link_block_title">無法透過連結連線</string>
     <string name="pc_link_block_msg">為了安全，只有用 Kimchi Dot 直接掃描自己電腦螢幕上的 QR 時才會連接電腦。如果這是透過簡訊或通訊軟體收到的連線連結，請不要使用。</string>
+    <string name="pcc_switch">從這台電腦打電話·傳簡訊</string>
+    <string name="pcc_on">已開啟</string>
+    <string name="pcc_off">已關閉</string>
+    <string name="pcc_allow">允許</string>
+    <string name="pcc_ask">允許 %1$s 讀取簡訊、直接傳送並撥打 AI 電話嗎？在這台電腦上的點擊即視為您的核准。請只在您信任的電腦上開啟。</string>
+    <string name="pcc_not_allowed">請在手機上允許這台電腦的電話·簡訊（設定 → 在電腦上使用）。</string>
+    <string name="pcc_bad_number">請檢查號碼。</string>
+    <string name="pcc_empty">沒有要傳送的內容。</string>
+    <string name="pcc_no_sms">這支手機上 Kimchi Dot 無法傳送簡訊（請檢查簡訊權限）。</string>
+    <string name="pcc_no_aitel">尚未連結 AI 電話。</string>
+    <string name="pcc_limit">已超過從電腦傳送的上限，請稍後再試。</string>
+    <string name="pcc_sent">已傳送</string>
+    <string name="pcc_calling">AI 正在撥打電話</string>
+    <string name="pcc_dialed">已在手機上開啟撥號畫面</string>
+    <string name="pcc_fail">未能完成</string>
+    <string name="pcc_note_sms">來自 %1$s 的簡訊 → %2$s</string>
+    <string name="pcc_note_call">來自 %1$s 的 AI 電話 → %2$s</string>
+    <string name="pcc_no_call">這支手機上 Kimchi Dot 無法直接撥打電話（請檢查電話權限）。</string>
+    <string name="pcc_called">手機正在撥打電話</string>
+    <string name="pcc_note_dial">來自 %1$s 的電話 → %2$s</string>
+    <string name="pcc_req_title">%1$s 想使用電話·簡訊</string>
+    <string name="pcc_req_text">點按以開啟「從這台電腦打電話·傳簡訊」。</string>
 </resources>

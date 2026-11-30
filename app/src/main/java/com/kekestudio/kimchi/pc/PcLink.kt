@@ -100,6 +100,7 @@ object PcLink {
         runCatching { Friends.call(ctx, "POST", "/v1/send", JSONObject().put("to", pc.id).put("kind", "pc_msg")
             .put("box", Friends.seal(ctx, pc.friend(), JSONObject().put("t", "bye").toString()))) }
         runCatching { Friends.call(ctx, "POST", "/v1/friend/remove", JSONObject().put("id", id)) }
+        PcComms.forget(ctx, id)
         store(ctx, list(ctx).filter { it.id != id })
     }
 
@@ -147,7 +148,7 @@ object PcLink {
         val p = runCatching { JSONObject(Friends.open(app, pc.friend(), m.optString("box")) ?: return) }.getOrNull() ?: return
         when (p.optString("t")) {
             "hello" -> send(app, pc, JSONObject().put("t", "state").put("name", phoneName(app)))
-            "bye" -> store(app, list(app).filter { it.id != pc.id })
+            "bye" -> { PcComms.forget(app, pc.id); store(app, list(app).filter { it.id != pc.id }) }
             "stop" -> byRid[p.optString("rid")]?.agent?.cancel = true
             // PC 화면이 폰과 비슷하게 보이도록 자료를 달라고 한 것(보기용): 대화 기록·해줘 목록·예약 작업·예약 장부
             "get" -> {
@@ -155,6 +156,28 @@ object PcLink {
                 work.execute {
                     val d = runCatching { PcData.build(app, what, p.optString("lang")) }.getOrElse { JSONObject().put("fail", true) }
                     send(app, pc, d.put("t", "data").put("what", what).put("rid", rid))
+                }
+            }
+            // 전화·문자를 PC 에서 다루기(그 PC 를 폰에서 허용했을 때만 문자를 주고, 바로 보낸다). op: list · thread · request · sms · call · aicall · dial
+            "comms" -> {
+                val rid = p.optString("rid"); val op = p.optString("op")
+                work.execute {
+                    if (op == "request") runCatching { PcComms.requestAllow(app, pc.id, pc.name) }
+                    val act = if (op in setOf("sms", "call", "aicall", "dial")) runCatching {
+                        PcComms.act(app, pc.id, pc.name, op, p.optString("to").take(40), p.optString("who").take(60), p.optString("text").take(2000)) }.getOrNull() else null
+                    if (op == "sms") runCatching { Thread.sleep(900) }   // 보낸 글이 문자함에 들어간 뒤 목록을 읽게
+                    val d = runCatching { PcComms.data(app, pc.id, p.optString("thread").take(40)) }.getOrElse { JSONObject().put("fail", true) }
+                    act?.let { d.put("act", it) }
+                    send(app, pc, d.put("t", "data").put("what", "comms").put("rid", rid))
+                }
+            }
+            // 김치총무를 PC 에서 조작(내 상태·메모·할 일 끝내기·그만). 끝나면 새 자료를 돌려준다
+            "cm" -> {
+                val rid = p.optString("rid")
+                work.execute {
+                    runCatching { com.kekestudio.kimchi.Chongmu.pcDo(app, p.optString("op"), p.optString("text").take(300), p.optString("id").take(40)) }
+                    val d = runCatching { PcData.build(app, "chongmu", p.optString("lang")) }.getOrElse { JSONObject().put("fail", true) }
+                    send(app, pc, d.put("t", "data").put("what", "chongmu").put("rid", rid))
                 }
             }
             // PC 에서 붙인 사진·파일: 부탁(ask)보다 먼저 온다

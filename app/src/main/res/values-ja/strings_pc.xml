@@ -27,4 +27,26 @@
     <string name="pc_close">閉じる</string>
     <string name="pc_link_block_title">リンクでは接続しません</string>
     <string name="pc_link_block_msg">安全のため、PC との接続は自分の PC 画面の QR を Kimchi Dot で直接読み取ったときだけ行います。SMS やメッセンジャーで届いた接続リンクは押さないでください。</string>
+    <string name="pcc_switch">この PC から電話・メッセージ</string>
+    <string name="pcc_on">オン</string>
+    <string name="pcc_off">オフ</string>
+    <string name="pcc_allow">許可</string>
+    <string name="pcc_ask">%1$s からメッセージを読み、すぐ送信し、AI 電話をかけられるようにしますか？この PC でのクリックがそのまま承認になります。信頼できる自分の PC だけでオンにしてください。</string>
+    <string name="pcc_not_allowed">スマホでこの PC の電話・メッセージを許可してください（設定 → PC で使う）。</string>
+    <string name="pcc_bad_number">番号を確認してください。</string>
+    <string name="pcc_empty">送る内容がありません。</string>
+    <string name="pcc_no_sms">このスマホでは Kimchi Dot がメッセージを送れません（SMS 権限を確認）。</string>
+    <string name="pcc_no_aitel">AI 電話が設定されていません。</string>
+    <string name="pcc_limit">PC から送れる上限を超えました。少し後でもう一度お試しください。</string>
+    <string name="pcc_sent">送信しました</string>
+    <string name="pcc_calling">AI が電話をかけています</string>
+    <string name="pcc_dialed">スマホで電話画面を開きました</string>
+    <string name="pcc_fail">できませんでした</string>
+    <string name="pcc_note_sms">%1$s からメッセージ → %2$s</string>
+    <string name="pcc_note_call">%1$s から AI 電話 → %2$s</string>
+    <string name="pcc_no_call">このスマホでは Kimchi Dot が直接電話をかけられません（電話の権限を確認）。</string>
+    <string name="pcc_called">スマホが電話をかけています</string>
+    <string name="pcc_note_dial">%1$s から電話 → %2$s</string>
+    <string name="pcc_req_title">%1$s が電話・メッセージを使おうとしています</string>
+    <string name="pcc_req_text">タップして「この PC から電話・メッセージ」をオンにしてください。</string>
 </resources>

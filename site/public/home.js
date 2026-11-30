@@ -55,12 +55,12 @@
     if (/^ja/i.test(lang)) return 'ja';
     return 'en';
   }
-  fetch('/home-languages.json').then(r => r.json()).then(copy => {
+  fetch('/home-languages.json?v=1132').then(r => r.json()).then(copy => {
     function apply(lang) {
       if (!copy[lang]) lang = 'ko';
       select.value = lang;
       document.documentElement.lang = lang;
-      document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = copy[lang][node.dataset.copy]; });
+      document.querySelectorAll('[data-copy]').forEach(node => { const v = copy[lang][node.dataset.copy]; if (v != null) node.textContent = v; });   // 옛 글 묶음이 캐시에 남아 있어도 빈칸이 되지 않게
       document.title = copy[lang].platform + ' - ' + copy[lang].brand;
       const play = document.getElementById('play'); if (play) play.href = 'https://play.google.com/store/apps/details?id=com.kekestudio.kimchi&hl=' + lang;
     }

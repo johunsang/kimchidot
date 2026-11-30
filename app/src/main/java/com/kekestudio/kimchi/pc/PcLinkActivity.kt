@@ -99,6 +99,20 @@ class PcLinkActivity : AppCompatActivity() {
                     .setNegativeButton(tr(R.string.pc_cancel), null).show()
             })
             box.addView(row, gap())
+            // 이 PC 에서 전화·문자 다루기(기본 꺼짐). 켜면 그 PC 에서 문자를 읽고 바로 보내고, AI 전화를 걸 수 있다
+            val on = PcComms.allowed(this, pc.id)
+            val sw = Ui.hbox(this).apply { background = round(c(R.color.card), dp(16).toFloat(), if (on) c(R.color.brand) else c(R.color.line), dp(1)); setPadding(dp(16), dp(12), dp(12), dp(12))
+                contentDescription = tr(R.string.pcc_switch) + " " + pc.name }
+            sw.addView(text(tr(R.string.pcc_switch), 15f, c(R.color.ink), true), lp(0, WRAP, 1f))
+            sw.addView(pill(tr(if (on) R.string.pcc_on else R.string.pcc_off), c(if (on) R.color.brand else R.color.bg), if (on) 0xFFFFFFFF.toInt() else c(R.color.sub)) {
+                if (on) { PcComms.setAllowed(this, pc.id, false); draw() }
+                else AlertDialog.Builder(this).setTitle(tr(R.string.pcc_switch)).setMessage(tr(R.string.pcc_ask, pc.name))
+                    .setPositiveButton(tr(R.string.pcc_allow)) { _, _ -> PcComms.setAllowed(this, pc.id, true); draw()
+                        // 내 번호로 바로 걸기·통화 기록(직접 설치판): 아직 안 받은 권한을 같이 묻는다
+                        PcComms.missingCallPerms(this).takeIf { it.isNotEmpty() }?.let { requestPermissions(it, 72) } }
+                    .setNegativeButton(tr(R.string.pc_cancel), null).show()
+            })
+            box.addView(sw, gap(6))
         }
         box.addView(text(tr(R.string.pc_note), 13f, c(R.color.sub)), gap(24))
         setContentView(ScrollView(this).apply { setBackgroundColor(c(R.color.bg)); addView(box) })

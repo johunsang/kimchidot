@@ -14,7 +14,10 @@ import androidx.core.app.NotificationCompat
  */
 object WorkNotice {
     private const val ID = 4401
+    /** 지금 하는 일 한 줄(없으면 빈칸). 김치총무 화면이 본다 */
+    @Volatile var step = ""; private set
     fun show(ctx: Context, step: String, sec: Long) {
+        this.step = title(step)
         val nm = ctx.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel("work", "일하는 중", NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(ctx, 21, Trusted.main(ctx).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
@@ -36,7 +39,7 @@ object WorkNotice {
                 .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setAutoCancel(true).setContentIntent(open).build())
         }
     }
-    fun done(ctx: Context) { runCatching { ctx.getSystemService(NotificationManager::class.java).cancel(ID) } }
+    fun done(ctx: Context) { step = ""; runCatching { ctx.getSystemService(NotificationManager::class.java).cancel(ID) } }
     fun title(step: String) = step.replace("\n", " ").trim().ifEmpty { "일하는 중" }.take(40)
     fun sub(sec: Long) = if (sec < 60) "${sec}초째" else "${sec / 60}분 ${sec % 60}초째"
 }

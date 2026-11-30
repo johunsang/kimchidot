@@ -27,4 +27,26 @@
     <string name="pc_close">关闭</string>
     <string name="pc_link_block_title">不能通过链接连接</string>
     <string name="pc_link_block_msg">为了安全，只有用 Kimchi Dot 直接扫描自己电脑屏幕上的二维码时才会连接电脑。如果这是通过短信或聊天软件收到的连接链接，请不要使用。</string>
+    <string name="pcc_switch">从这台电脑打电话·发短信</string>
+    <string name="pcc_on">已开启</string>
+    <string name="pcc_off">已关闭</string>
+    <string name="pcc_allow">允许</string>
+    <string name="pcc_ask">允许 %1$s 读取短信、直接发送并拨打 AI 电话吗？在这台电脑上的点击即视为您的批准。请只在您信任的电脑上开启。</string>
+    <string name="pcc_not_allowed">请在手机上允许这台电脑的电话·短信（设置 → 在电脑上使用）。</string>
+    <string name="pcc_bad_number">请检查号码。</string>
+    <string name="pcc_empty">没有要发送的内容。</string>
+    <string name="pcc_no_sms">这部手机上 Kimchi Dot 无法发送短信（请检查短信权限）。</string>
+    <string name="pcc_no_aitel">尚未连接 AI 电话。</string>
+    <string name="pcc_limit">已超过从电脑发送的上限，请稍后再试。</string>
+    <string name="pcc_sent">已发送</string>
+    <string name="pcc_calling">AI 正在拨打电话</string>
+    <string name="pcc_dialed">已在手机上打开拨号界面</string>
+    <string name="pcc_fail">未能完成</string>
+    <string name="pcc_note_sms">来自 %1$s 的短信 → %2$s</string>
+    <string name="pcc_note_call">来自 %1$s 的 AI 电话 → %2$s</string>
+    <string name="pcc_no_call">这部手机上 Kimchi Dot 无法直接拨打电话（请检查电话权限）。</string>
+    <string name="pcc_called">手机正在拨打电话</string>
+    <string name="pcc_note_dial">来自 %1$s 的电话 → %2$s</string>
+    <string name="pcc_req_title">%1$s 想使用电话·短信</string>
+    <string name="pcc_req_text">点按以开启“从这台电脑打电话·发短信”。</string>
 </resources>

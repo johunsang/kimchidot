@@ -354,4 +354,8 @@
     <string name="m_assist_open">設定を開く</string>
     <string name="m_status_sec">%1$d秒</string>
     <string name="m_perm_loc_msg">天気・周辺検索・経路案内に使います。位置情報は天気・地図の照会サービスに送信されることがあります。キムチドットのサーバーには保存しません。</string>
+    <string name="ai_need_title">AI の接続が必要です</string>
+    <string name="ai_need_text">無料の EXAONE ですぐ始めるか、お使いの AI を接続してください。</string>
+    <string name="ai_need_free">無料 EXAONE を接続</string>
+    <string name="ai_need_pick">ほかの AI を選ぶ</string>
 </resources>

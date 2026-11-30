@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="/img/dot.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/pc/pc.css?v=2">
+<link rel="stylesheet" href="/pc/pc.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -15,7 +15,7 @@
     <a class="brand" href="/"><img src="/img/dot.svg" alt=""><span data-t="brand">김치닷</span></a>
     <div class="state" id="state"><i class="led" id="led"></i><div><b id="stateTitle"></b><small id="stateSub"></small></div></div>
     <div class="code" id="codeBox" hidden><small data-t="safety">확인 숫자</small><b id="safeCode"></b></div>
-    <p class="hint" data-t="sideHint">일은 폰의 김치닷이 해요. 문자·전화·결제는 폰에서 확인한 뒤에만 보내요.</p>
+    <p class="hint" data-t="sideHint">일은 폰의 김치닷이 해요. 결제는 폰에서 확인해요. 문자·전화는 폰에서 이 PC를 허용하면 여기서 바로 보낼 수 있어요.</p>
     <div class="sidefoot">
       <select id="lang" aria-label="Language">
         <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option>
@@ -48,6 +48,8 @@
       <button type="button" class="tab on" data-tab="chat" data-t="tabChat">대화</button>
       <button type="button" class="tab" data-tab="dolist" data-t="tabDo">해줘</button>
       <button type="button" class="tab" data-tab="plans" data-t="tabPlans">예약</button>
+      <button type="button" class="tab" data-tab="comms" data-t="tabCo">전화·문자</button>
+      <button type="button" class="tab" data-tab="chongmu" data-t="tabCm">김치총무</button>
     </nav>
 
     <!-- 대화 -->
@@ -83,6 +85,22 @@
       </div>
     </section>
 
+    <!-- 전화·문자: 폰에서 이 PC 를 허용하면 문자를 읽고 바로 보내고, AI 전화를 건다 -->
+    <section class="page" id="comms" hidden>
+      <div class="pagehead"><h1 data-t="tabCo">전화·문자</h1><button type="button" class="ghost" id="coReload" data-t="reload">새로 고침</button></div>
+      <div class="pagebody" id="coBody"></div>
+    </section>
+
+    <!-- 김치총무: 3D 방 여섯 개로 모든 기능을 한눈에 보고, PC 에서 조작한다 -->
+    <section class="page" id="chongmu" hidden>
+      <div class="pagehead"><h1 data-t="tabCm">김치총무</h1><span class="cmstate" id="cmState"></span><button type="button" class="ghost" id="cmReload" data-t="reload">새로 고침</button></div>
+      <div class="pagebody">
+        <div class="cmstage" id="cmStage"></div>
+        <div class="cmchips" id="cmChips"></div>
+        <div class="cmpanel" id="cmPanel"></div>
+      </div>
+    </section>
+
     <!-- 폰에서 QR 주소를 열었을 때 -->
     <section class="mobile" id="mobile" hidden>
       <img src="/img/dot.svg" alt="">
@@ -94,6 +112,6 @@
   </main>
 </div>
 <script src="/pc/qrcode.js"></script>
-<script src="/pc/pc.js?v=3"></script>
+<script src="/pc/pc.js?v=4"></script>
 </body>
 </html>

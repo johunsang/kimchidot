@@ -148,6 +148,12 @@ object Routines {
      * 오래 걸리므로 메인 스레드가 아닌 곳에서 부른다.
      */
     fun runPrompt(ctx: Context, tag: String, prompt: String, notifyId: Int): Reply {
+        // AI 가 연결돼 있지 않으면 돌리지 않는다: 예전에는 "설정에서 … API 키를 넣어 주세요"가 브리핑·예약마다 대화에 쌓였다(2026-11-30 사용자 "왜 계속 키 값을 넣으라고 나오지")
+        if (!AiProviders.connected(ctx)) {
+            val sp = ctx.getSharedPreferences("kimchi_prefs", Context.MODE_PRIVATE); val day = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.KOREA).format(java.util.Date())
+            if (sp.getString("ai_need_noted", "") != day) { sp.edit().putString("ai_need_noted", day).apply(); notify(ctx, 7301, ctx.tr(R.string.ai_need_title), ctx.tr(R.string.ai_need_text)) }
+            return Reply(ctx.tr(R.string.ai_need_title), JSONArray(), emptyList())
+        }
         Schedules.ensureBrowser(ctx)
         val store = Store(ctx)
         val ask = Msg("user", "[$tag] $prompt")

@@ -354,4 +354,8 @@
     <string name="m_assist_open">Open settings</string>
     <string name="m_status_sec">%1$ds</string>
     <string name="m_perm_loc_msg">Used for weather, nearby search and directions. Your location may be sent to weather and map lookup services. It is not stored on Kimchi Dot servers.</string>
+    <string name="ai_need_title">Connect an AI first</string>
+    <string name="ai_need_text">Start right away with free EXAONE, or connect the AI you already use.</string>
+    <string name="ai_need_free">Connect free EXAONE</string>
+    <string name="ai_need_pick">Choose another AI</string>
 </resources>
