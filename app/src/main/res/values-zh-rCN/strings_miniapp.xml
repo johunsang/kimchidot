@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ma_title">小程序</string>
+    <string name="ma_new">新建小程序</string>
+    <string name="ma_share">和朋友一起用</string>
+    <string name="ma_sent">已发给 %1$s</string>
+    <string name="ma_send_fail">没能发给 %1$s</string>
+    <string name="ma_together">共用中</string>
+    <string name="ma_edit">修改</string>
+    <string name="ma_delete">删除</string>
+    <string name="ma_delete_q">删除“%1$s”吗？记录也会一起删除</string>
+    <string name="ma_make">制作</string>
+    <string name="ma_new_hint">需要什么样的应用？</string>
+    <string name="ma_edit_hint">要改什么？</string>
+    <string name="ma_ask_edit">修改小程序“%1$s”：%2$s</string>
+    <string name="ma_ask_make">做一个小程序：%1$s</string>
+    <string name="ma_open">打开</string>
+    <string name="ma_get">🧩 接收</string>
+    <string name="ma_n_got">🧩 %1$s 发来一个小程序</string>
+    <string name="ma_ex_1">喝水记录</string>
+    <string name="ma_ex_2">聚会费用分摊</string>
+    <string name="ma_ex_3">共用购物清单</string>
+    <string name="ma_ex_4">习惯打卡</string>
+</resources>

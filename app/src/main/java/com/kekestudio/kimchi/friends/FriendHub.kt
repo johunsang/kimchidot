@@ -180,6 +180,16 @@ object FriendHub {
                     JSONObject().put("buttons", JSONArray().put(JSONObject().put("label", ctx.tr(R.string.f_skill_install_btn)).put("act", "skill:$nm"))))
                 notify(ctx, ctx.tr(R.string.f_n_skill_t, f.label), ctx.tr(R.string.f_n_skill, nm))
             }
+            "miniapp" -> if (f != null) {
+                val app = m.optJSONObject("app") ?: return
+                val id = MiniApps.offer(ctx, f, app); if (id.isEmpty()) return
+                val nm = app.optString("name").trim().take(24)
+                addLog(ctx, f.id, f.label, "${app.optString("emoji").take(4).ifBlank { "🧩" }} $nm\n${app.optString("desc").take(120)}".trim(),
+                    JSONObject().put("buttons", JSONArray().put(JSONObject().put("label", ctx.tr(R.string.ma_get)).put("act", "miniapp:$id"))))
+                notify(ctx, ctx.tr(R.string.ma_n_got, f.label), nm)
+            }
+            "miniapp_data" -> if (f != null) MiniApps.onData(ctx, f, m)
+            "miniapp_join" -> if (f != null) MiniApps.onJoin(ctx, f, m)
             "meet_ask", "meet_busy", "meet_offer", "meet_ok", "meet_no" -> if (f != null) Meet.handle(ctx, f, m)
             "fam_state", "fam_op" -> if (f != null) Family.handle(ctx, f, m)
         }
@@ -191,6 +201,7 @@ object FriendHub {
         return when (p[0]) {
             "meet" -> Meet.choose(ctx, f, p.getOrElse(1) { "" }, p.getOrElse(2) { "0" }.toIntOrNull() ?: 0)
             "skill" -> Skills.installByName(ctx, act.removePrefix("skill:")).also { addLog(ctx, f.id, "나", "🧩 $it") }
+            "miniapp" -> MiniApps.accept(ctx, f, p.getOrElse(1) { "" })
             else -> ctx.tr(R.string.f_unknown_btn)
         }
     }

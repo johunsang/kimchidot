@@ -41,6 +41,7 @@ open("README.md","w").write(r.replace("<!-- FEATURES -->","\n".join(out)))
 PY
 # 시험폰 기기 번호는 자리표시로 바꾼다
 grep -rIlE 'DEVICE_SERIAL' . | while IFS= read -r f; do LC_ALL=C sed -i '' 's/DEVICE_SERIAL/DEVICE_SERIAL/g' "$f"; done
+grep -rIlE 'DEVICE_SERIAL_2' . | while IFS= read -r f; do LC_ALL=C sed -i '' 's/DEVICE_SERIAL_2/DEVICE_SERIAL_2/g' "$f"; done   # 둘째 시험폰
 find docs -maxdepth 1 -name '*.md' ! -name 'DATA-SECURITY.md' ! -name 'DATA-SOURCES.md' ! -name 'KOREA-SERVICES.md' ! -name 'TEST-PLAN.md' -delete
 
 # 검사: 키 모양 문자열, 개인 경로·메일, 추적되면 안 되는 파일
@@ -55,7 +56,7 @@ chk "깃허브 토큰"    'ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}'
 chk "개인 키 파일"   'PRIVATE KEY-----'
 chk "JWT"            'eyJhbGciOi[A-Za-z0-9_-]{20,}'
 chk "개인 메일"      '@gmail\.com'
-chk "시험폰 번호"    'DEVICE_SERIAL' 
+chk "시험폰 번호"    'DEVICE_SERIAL|DEVICE_SERIAL_2' 
 find . \( -name '*.jks' -o -name '*.keystore' -o -name '.env' -o -name '.dev.vars' -o -name 'local.properties' -o -name '*.p12' -o -name '*.pem' \) | grep . && { echo "걸림: 키 파일"; bad=1; } || true
 # 보관 중인 실제 키 값과 대조(값은 출력하지 않는다)
 S="$HOME/Documents/dev/_secrets/kimchi"

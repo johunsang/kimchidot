@@ -73,6 +73,7 @@ class MenuActivity : AppCompatActivity() {
             Tile(R.drawable.ic5_heart, getString(R.string.m_menu_taste).removePrefix("💛").trim()) { open(TasteActivity::class.java) },
         ))
         group(getString(R.string.m_menu_mine), listOf(
+            Tile(R.drawable.ic5_rocket_launch, getString(R.string.ma_title), com.kekestudio.kimchi.friends.MiniApps.all(this).isNotEmpty()) { open(MiniAppsActivity::class.java) },
             Tile(R.drawable.ic5_tray, getString(R.string.m_tab_archive)) { open(ArchiveActivity::class.java) },
             Tile(R.drawable.ic5_user, getString(R.string.m_tab_my)) { open(MyActivity::class.java) },
             Tile(R.drawable.ic5_link, getString(R.string.pc_title), com.kekestudio.kimchi.pc.PcLink.list(this).isNotEmpty()) { open(com.kekestudio.kimchi.pc.PcLinkActivity::class.java) },

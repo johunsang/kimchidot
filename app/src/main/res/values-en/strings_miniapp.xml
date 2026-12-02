@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ma_title">Mini apps</string>
+    <string name="ma_new">New mini app</string>
+    <string name="ma_share">Use with a friend</string>
+    <string name="ma_sent">Sent to %1$s</string>
+    <string name="ma_send_fail">Couldn\'t send to %1$s</string>
+    <string name="ma_together">Shared</string>
+    <string name="ma_edit">Edit</string>
+    <string name="ma_delete">Delete</string>
+    <string name="ma_delete_q">Delete \"%1$s\"? Its records will be deleted too</string>
+    <string name="ma_make">Make</string>
+    <string name="ma_new_hint">What app do you need?</string>
+    <string name="ma_edit_hint">What should change?</string>
+    <string name="ma_ask_edit">Edit the mini app \"%1$s\": %2$s</string>
+    <string name="ma_ask_make">Make a mini app: %1$s</string>
+    <string name="ma_open">Open</string>
+    <string name="ma_get">🧩 Get</string>
+    <string name="ma_n_got">🧩 %1$s sent you a mini app</string>
+    <string name="ma_ex_1">Water intake log</string>
+    <string name="ma_ex_2">Split the group bill</string>
+    <string name="ma_ex_3">Shared grocery list</string>
+    <string name="ma_ex_4">Habit tracker</string>
+</resources>

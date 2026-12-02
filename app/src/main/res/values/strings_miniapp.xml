@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ma_title">미니앱</string>
+    <string name="ma_new">새 미니앱</string>
+    <string name="ma_share">친구와 함께 쓰기</string>
+    <string name="ma_sent">%1$s 님에게 보냈어요</string>
+    <string name="ma_send_fail">%1$s 님에게 보내지 못했어요</string>
+    <string name="ma_together">함께 쓰는 중</string>
+    <string name="ma_edit">고치기</string>
+    <string name="ma_delete">지우기</string>
+    <string name="ma_delete_q">\'%1$s\'을 지울까요? 기록도 함께 지워져요</string>
+    <string name="ma_make">만들기</string>
+    <string name="ma_new_hint">어떤 앱이 필요하세요?</string>
+    <string name="ma_edit_hint">무엇을 바꿀까요?</string>
+    <string name="ma_ask_edit">미니앱 \'%1$s\' 고쳐 줘: %2$s</string>
+    <string name="ma_ask_make">미니앱 만들어 줘: %1$s</string>
+    <string name="ma_open">열기</string>
+    <string name="ma_get">🧩 받기</string>
+    <string name="ma_n_got">🧩 %1$s 님이 미니앱을 보냈어요</string>
+    <string name="ma_ex_1">물 마시기 기록</string>
+    <string name="ma_ex_2">모임 회비 정산</string>
+    <string name="ma_ex_3">같이 쓰는 장보기 목록</string>
+    <string name="ma_ex_4">습관 체크</string>
+</resources>

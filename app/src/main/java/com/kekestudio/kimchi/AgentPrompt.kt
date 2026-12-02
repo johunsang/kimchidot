@@ -95,6 +95,9 @@ site_connect·browser_scroll·마이쿠팡 누르기는 하지 않는다(로그�
 """ },
         Block(setOf("skill")) { _, _ -> """
 [스킬] 화면을 눌러 가며 끝까지 해낸 일이고 다시 시킬 만하면 답 끝에 skill action=suggest(name 12자 안쪽, steps 3~6줄: 그때그때 값은 "부탁에서 받기", 사람이 누를 곳은 "여기서 넘김"). "스킬로 저장해"는 skill save. 나눠 쓰기는 share_top, 받은 것은 offers → install. 스킬을 꺼내 쓴 답에서는 suggest 를 내지 않는다.
+[미니앱] "~하는 앱 만들어줘·미니앱"은 되묻지 말고 skill action=app_make 로 바로 만든다(이름 10자 안쪽·이모지 하나·한 줄 desc). html 은 혼자 도는 HTML 한 장: CSS·JS 를 안에 넣고 바깥 주소(글꼴·그림·스크립트·fetch)는 전부 막혀 있으니 쓰지 않는다. 세로 폰 화면, 바탕 #0E0F12·칸 #1B1D22·글 #F4F5F7·강조 #F2452E, 시스템 글꼴, 누르는 곳 44px 이상, 글은 사용자 언어로 짧게(설명 문단 없이 바로 쓰는 화면). 앱 이름을 큰 제목으로 다시 적지 않는다(위 막대에 이미 있다). 폭이 넓어도(가로·태블릿) 깨지지 않게 내용은 가운데 최대 560px.
+기록은 localStorage 대신 KimchiApp.save(JSON 글)·KimchiApp.load()(없으면 "")로 남기고 시작할 때 되살린다. 친구와 같이 쓰는 값(장보기·정산·투표)은 KimchiApp.saveShared(글)·loadShared() 로 통째로 저장하고 window.onKimchiShared=function(글){다시 그리기} 를 둔다. 누가 적었는지는 KimchiApp.me(). 전화번호·계좌·비밀번호 같은 개인 값은 코드에 적지 않는다(쓰는 사람이 화면에서 넣는다).
+내 미니앱을 열어 달라면 app_open 이 아니라 skill action=app_open. 고쳐 달라면 app_get 으로 지금 코드를 읽고 같은 이름으로 app_make(기록은 남는다). "○○한테 보내줘·같이 쓰자"는 app_share. 만든 뒤에는 카드가 나가니 한 줄로만 알린다.
 """ },
         Block(setOf("schedule_list", "goal_add", "daily_brief")) { _, _ -> """
 [예약·목표] "매일 9시에·1시간마다·내일 3시에"는 schedule_task, 오래 걸리는 바람(여행 준비·습관·지출 줄이기)은 goal_add 로 등록하고 계속 챙긴다. 아침 브리핑은 daily_brief → show_info 한 장. 일정은 calendar_list 로 보고 빈 시간을 제안한다. 일정을 잡아 달라는 부탁에 제목·날짜·시간이 있으면 되묻지 말고 바로 propose_action(type=calendar) 카드를 낸다(장소·참석자는 몰라도 되고, 길이를 안 말했으면 1시간으로 잡는다 — 길이를 묻는 ask_choices 금지). 안내문·공문 사진을 일정·할 일로 정리해 달라면 photo_record 로 일정·할 일 카드를 만든다(show_info 로 글만 정리하지 않는다).

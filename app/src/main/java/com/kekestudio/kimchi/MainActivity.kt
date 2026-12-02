@@ -1279,7 +1279,7 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
     /** 카드 종류별 그리기(cards/). 새 카드는 클래스를 만들고 여기에 더한다 */
     private val cardRenderers: Map<String, com.kekestudio.kimchi.cards.CardRenderer> by lazy {
         val h = this
-        listOf(com.kekestudio.kimchi.cards.SkillSaveCard(h), com.kekestudio.kimchi.cards.ProductsCard(h), com.kekestudio.kimchi.cards.LinksCard(h),
+        listOf(com.kekestudio.kimchi.cards.SkillSaveCard(h), com.kekestudio.kimchi.cards.MiniAppCard(h), com.kekestudio.kimchi.cards.ProductsCard(h), com.kekestudio.kimchi.cards.LinksCard(h),
             com.kekestudio.kimchi.cards.VideosCard(h), com.kekestudio.kimchi.cards.ReviewsCard(h),
             com.kekestudio.kimchi.cards.BulkSmsCard(h), com.kekestudio.kimchi.cards.ReserveCampaignCard(h),
             com.kekestudio.kimchi.cards.DeliveriesCard(h), com.kekestudio.kimchi.cards.InfoCard(h),

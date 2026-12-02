@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ma_title">ミニアプリ</string>
+    <string name="ma_new">新しいミニアプリ</string>
+    <string name="ma_share">友だちと一緒に使う</string>
+    <string name="ma_sent">%1$sさんに送りました</string>
+    <string name="ma_send_fail">%1$sさんに送れませんでした</string>
+    <string name="ma_together">共有中</string>
+    <string name="ma_edit">直す</string>
+    <string name="ma_delete">削除</string>
+    <string name="ma_delete_q">「%1$s」を削除しますか？記録も消えます</string>
+    <string name="ma_make">作る</string>
+    <string name="ma_new_hint">どんなアプリが必要ですか？</string>
+    <string name="ma_edit_hint">何を変えますか？</string>
+    <string name="ma_ask_edit">ミニアプリ「%1$s」を直して: %2$s</string>
+    <string name="ma_ask_make">ミニアプリを作って: %1$s</string>
+    <string name="ma_open">開く</string>
+    <string name="ma_get">🧩 受け取る</string>
+    <string name="ma_n_got">🧩 %1$sさんからミニアプリが届きました</string>
+    <string name="ma_ex_1">水分記録</string>
+    <string name="ma_ex_2">会費の精算</string>
+    <string name="ma_ex_3">一緒に使う買い物リスト</string>
+    <string name="ma_ex_4">習慣チェック</string>
+</resources>

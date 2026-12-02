@@ -5,7 +5,7 @@
 import subprocess, time, json, html, sys, os, re, datetime
 
 T = "DEVICE_SERIAL"   # 시험폰: SIM 없음, 로그인 많음
-M = "R59W108L98E"   # 메인폰: SIM 있음, hub
+M = "DEVICE_SERIAL_2"   # 메인폰: SIM 있음, hub
 OUT = os.path.join(os.path.dirname(__file__), "out", datetime.date.today().isoformat()); os.makedirs(OUT, exist_ok=True)
 RES = os.path.join(OUT, "e2e.jsonl")
 PKG = "com.kekestudio.kimchi/.MainActivity"

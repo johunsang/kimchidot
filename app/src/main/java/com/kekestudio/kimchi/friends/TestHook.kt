@@ -48,6 +48,14 @@ object TestHook {
             runCatching { com.kekestudio.kimchi.Schedules.ensureBrowser(ctx); com.kekestudio.kimchi.Browser.showNow() }
             PriceWatch.checkNow(ctx, id); "$r|$id" }
         "watch_remove" -> { PriceWatch.all(ctx).filter { it.optString("title").contains(j.optString("title")) }.forEach { PriceWatch.remove(ctx, it.optString("id")) }; "ok" }
+        "friend_invite" -> Friends.invite(ctx).first
+        "friend_accept" -> Friends.accept(ctx, j.optString("code")).let { FriendHub.schedule(ctx); it.id }
+        "friend_ids" -> Friends.sync(ctx).joinToString(",") { it.id } + "|" + Friends.myId(ctx)
+        "miniapp_make" -> MiniApps.make(ctx, j.optString("name"), j.optString("emoji"), j.optString("desc"), j.optString("html")).second
+        "miniapp_share" -> MiniApps.share(ctx, friend(ctx, j), MiniApps.byName(ctx, j.optString("name"))?.optString("id") ?: error("미니앱 없음")).second
+        "miniapp_accept" -> { val f = friend(ctx, j); FriendHub.action(ctx, f, "miniapp:" + j.optString("pid")) }
+        "miniapp_set_shared" -> MiniApps.saveShared(ctx, MiniApps.byName(ctx, j.optString("name"))?.optString("id") ?: error("미니앱 없음"), j.optString("data")).toString()
+        "miniapp_delete" -> MiniApps.all(ctx).filter { it.optString("name").contains(j.optString("name")) }.onEach { MiniApps.delete(ctx, it.optString("id")) }.size.toString()
         else -> "모르는 do"
     }
 }

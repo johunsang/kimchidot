@@ -46,7 +46,7 @@ object ToolRouter {
             setOf("photo_look", "photo_edit", "file_pick", "files_list", "file_open", "camera_take", "image_generate", "video_edit", "flashlight", "phone_status", "settings_open", "app_open", "clipboard", "gifticon", "photo_record"),
         Regex("체류|비자|외국인 ?등록|출입국|하이코리아|1345|다문화|簽證|入管|在留|出入国|签证|居留|外国人登录|外国人登记|登录证|出入境|移民局|延期|滞留|大使馆|领事馆|visa|residence|ARC|immigration|embassy|hikorea", RegexOption.IGNORE_CASE) to
             setOf("foreign_life", "map_places", "show_places", "phone_more"),
-        Regex("스킬|마켓|방금 한|이대로|다음에도", RegexOption.IGNORE_CASE) to setOf("skill"),
+        Regex("스킬|마켓|방금 한|이대로|다음에도|미니\\s*앱|앱.{0,6}만들|만들어.{0,8}앱|트래커|대시보드|체크리스트 ?앱|mini.?app|make.{0,12}app|小程序|迷你应用|迷你應用|ミニアプリ", RegexOption.IGNORE_CASE) to setOf("skill"),
         Regex("ログイン|パスワード|登入|登录|password|log ?in|연결|로그인|계정|탈퇴|비밀번호", RegexOption.IGNORE_CASE) to setOf("site_connect"),
         Regex("기억|내 ?취향|좋아하|싫어하|알레르기", RegexOption.IGNORE_CASE) to setOf("taste_note"),
     )

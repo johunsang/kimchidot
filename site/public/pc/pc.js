@@ -530,6 +530,7 @@ function coReq(op, extra) {
 function loadCo() { renderCo(); coReq('list').catch(() => {}); clearInterval(coTimer); coTimer = setInterval(() => { if (tab === 'comms' && phone && !document.hidden && co && co.allowed) coReq('list').catch(() => {}); else if (tab !== 'comms') clearInterval(coTimer); }, 12000); }
 function onCo(p) {
   if (p.act) coStat = { ok: !!p.act.ok, msg: String(p.act.msg || '') };
+  else if (co && !!co.allowed !== !!p.allowed) coStat = null;   // 허용이 켜지거나 꺼지면 옛 안내는 지운다
   co = p; renderCo();
 }
 const coTime = (ms) => { const d = new Date(Number(ms) || 0); return `${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };

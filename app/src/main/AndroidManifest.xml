@@ -94,6 +94,8 @@
             <intent-filter><action android:name="android.intent.action.PROCESS_TEXT" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="text/plain" /></intent-filter>
         </activity>
         <activity android:name=".MenuActivity" android:exported="false" />
+        <activity android:name=".MiniAppsActivity" android:exported="false" />
+        <activity android:name=".MiniAppActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode" />
         <activity android:name=".ChongmuActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ForeignActivity" android:exported="false" />
         <activity android:name=".ShopActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />

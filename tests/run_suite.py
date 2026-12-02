@@ -4,7 +4,7 @@
 import subprocess, time, json, html, sys, os, shlex, re
 sys.path.insert(0, os.path.dirname(__file__))
 from naver_coupang_prompts import PROMPTS
-S = os.environ.get("KIMCHI_DEVICE", "R59W108L98E")
+S = os.environ.get("KIMCHI_DEVICE", "DEVICE_SERIAL_2")
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 RES = os.path.join(OUT, "results.jsonl")
 done = set()
