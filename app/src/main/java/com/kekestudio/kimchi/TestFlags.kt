@@ -8,4 +8,8 @@ object TestFlags {
     @Volatile var noAi = false
     /** 쓴 도구 이름을 시험이 받아 간다 */
     @Volatile var onTool: ((String) -> Unit)? = null
+    /** AI 대신 답하는 가짜(시간 초과·반복 시험). 인자: 보낸 대화, 도구를 줬는지 */
+    @Volatile var fakeAi: ((org.json.JSONArray, Boolean) -> org.json.JSONArray)? = null
+    /** 작업 시간 제한을 이 값으로 나눈다(시험에서 210초를 몇 초로 줄인다) */
+    @Volatile var timeDiv = 1
 }

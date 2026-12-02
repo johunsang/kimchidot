@@ -413,13 +413,16 @@ class Agent(private val ctx: Context, private val store: Store) {
         var mallsResult: String? = null   // 이번 턴 search_all_malls 결과(앱이 한 줄 답을 쓸 때)
         var readItems: JSONArray? = null   // 마지막으로 읽은 상품(browser_products·search_all_malls)
         var placesRead: JSONArray? = null             // 이번 부탁에서 map_places 로 장소를 찾았는지
+        val repeats = RepeatGuard()
         val h0 = Browser.holdTotal   // 사용자가 조작을 가져간 시간은 시간 제한에서 뺀다
-        fun sec() = (System.currentTimeMillis() - t0 - (Browser.holdTotal - h0)) / 1000
+        fun sec() = (System.currentTimeMillis() - t0 - (Browser.holdTotal - h0)) * TestFlags.timeDiv / 1000
         try {
             repeat(if (ctx.autoMode) MAX_STEPS * 2 else MAX_STEPS) {
                 if (cancel || stopAll) return Reply("그만했어요.", env.cards, steps)
                 if (sec() > 210 * k) {
-                    val say = if (stillLooking()) partial else runCatching { text(instructions() + "\n\n시간이 다 됐다. 도구 없이, 지금까지 찾은 것만으로 한두 줄로 답하라. 못 찾은 것은 못 찾았다고 말하라. 지어내지 말 것.", input) }.getOrDefault("")
+                    // 멈췄다는 것을 바로 알린다. 마무리 한 줄은 40초만 기다린다(예전엔 안내 없이 최대 3분을 더 기다렸다, 2026-12-02 사용자 제보)
+                    onStep(ctx.tr(R.string.agent_time_up))
+                    val say = if (stillLooking()) partial else wrapUp(instructions() + "\n\n시간이 다 됐다. 도구 없이, 지금까지 찾은 것만으로 한두 줄로 답하라. 못 찾은 것은 못 찾았다고 말하라. 개수·시각 같은 숫자는 도구 결과에 그대로 있는 것만 쓰고 지어내지 말 것.", input)
                     return Reply(polish(autoProducts(env.cards, readItems, placesRead, say.ifBlank { "시간이 오래 걸려 여기까지만 했어요." }), env.cards), env.cards, steps)
                 }
                 shrink(input)
@@ -533,6 +536,7 @@ class Agent(private val ctx: Context, private val store: Store) {
                     } }
                     if (!nudged && sec() > 60 * k && fc === calls.last()) { nudged = true
                         result += "\n\n[시간 알림] 벌써 ${sec()}초가 지났다. 찾아보기(검색·비교·다른 사이트 열기)는 여기서 멈추고, 지금까지 찾은 것으로 카드와 한 줄 답을 내라. 모자란 값은 지어내지 말고 ask_choices 로 물어라. 단, 사용자가 시킨 조작(담기·예약·입력)을 하는 중이면 그 조작만 마저 끝내라." }
+                    if (!late) result += repeats.note(name, args.toString(), result)
                     input.put(JSONObject().put("type", "function_call_output")
                         .put("call_id", fc.optString("call_id")).put("output", com.kekestudio.kimchi.tools.Guard.mark(name, args, result)))
                 }
@@ -563,6 +567,13 @@ class Agent(private val ctx: Context, private val store: Store) {
         }
     }
 
+    /** 시간이 다 됐을 때의 마무리 한 줄. 정해진 시간 안에 못 받으면 빈 글(그러면 앱이 정해 둔 말로 끝낸다) */
+    private fun wrapUp(instructions: String, input: JSONArray, waitSec: Long = 40L / TestFlags.timeDiv): String {
+        val f = java.util.concurrent.FutureTask { runCatching { text(instructions, input) }.getOrDefault("") }
+        Thread(f).apply { isDaemon = true }.start()
+        return runCatching { f.get(waitSec, TimeUnit.SECONDS) }.getOrDefault("")
+    }
+
     /** Responses API 한 번 호출 → output 항목 배열 */
     /** 도구 없이 글만 받는 한 번 호출(AI 통화 대사·요약용) */
     fun text(instructions: String, input: JSONArray): String {
@@ -579,6 +590,7 @@ class Agent(private val ctx: Context, private val store: Store) {
     }
 
     private fun call(input: JSONArray, instr: String? = null, withTools: Boolean = true): JSONArray {
+        TestFlags.fakeAi?.let { return it(input, withTools) }
         // GPT 말고 다른 AI(제미나이·클로드·딥시크)를 골랐으면 변환기로
         if (AiProviders.current(ctx) != "openai")
             return AiProviders.call(ctx, instr ?: instructions(), input, if (withTools) com.kekestudio.kimchi.tools.ToolRegistry.schema(toolPick) else null)

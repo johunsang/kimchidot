@@ -15,8 +15,8 @@ android {
         applicationId = "com.kekestudio.kimchi"
         minSdk = 26
         targetSdk = 36
-        versionCode = 40
-        versionName = "0.3.37"
+        versionCode = 42
+        versionName = "0.3.39"
         // 실제 폰(arm)만: WebRTC 네이티브 라이브러리 크기 줄이기
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         // 김치 공개 데이터 서버 서명 키(kimchi/data, 원본 _secrets/kimchi/data.env). 저장소에 넣지 않고 local.properties 의 kimchi.dataKey 에서

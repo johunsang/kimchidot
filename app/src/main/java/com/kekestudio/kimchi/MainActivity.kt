@@ -448,6 +448,12 @@ class MainActivity : AppCompatActivity(), com.kekestudio.kimchi.cards.CardHost {
 
     override fun onStop() { Browser.uiActive = false; super.onStop() }
 
+    /** 폰을 돌려도 화면을 새로 만들지 않는다(새로 만들면 하던 일이 끊긴다). 크기에 맞춰 다시 그리기만 한다 */
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        rootLayout?.post { if (!isDestroyed) runCatching { render(); applyPaneHeight() } }
+    }
+
     private var shown = false   // 앱 화면을 보고 있는가(안 보고 있을 때만 진행 중 알림을 띄운다)
     override fun onPause() {
         shown = false

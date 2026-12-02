@@ -328,6 +328,7 @@
     <string name="recover_requests">Review %1$d queued requests</string>
     <string name="recover_pending_only">Your unstarted requests were saved. Resume to start them in order.</string>
     <string name="agent_working">Agent working</string>
+    <string name="agent_time_up">Time is up, wrapping up</string>
     <string name="interrupted_count">Interrupted requests (%1$d)</string>
     <string name="interrupted_title">Interrupted request</string>
     <string name="interrupted_detail">%1$s\nLast step · %2$s\nCheck the status of bookings, messages, and payments first.</string>

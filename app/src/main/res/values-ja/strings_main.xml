@@ -328,6 +328,7 @@
     <string name="recover_requests">待機中の依頼%1$d件を確認</string>
     <string name="recover_pending_only">未開始の依頼を保存しました。再開すると順番に開始します。</string>
     <string name="agent_working">エージェントが操作中</string>
+    <string name="agent_time_up">時間切れのためまとめ中</string>
     <string name="interrupted_count">中断した依頼（%1$d件）</string>
     <string name="interrupted_title">中断した依頼</string>
     <string name="interrupted_detail">%1$s\n最後の段階 · %2$s\n予約・メッセージ・決済の状況を先に確認してください。</string>
