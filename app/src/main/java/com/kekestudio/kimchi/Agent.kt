@@ -404,6 +404,8 @@ class Agent(private val ctx: Context, private val store: Store) {
         }
         // 시간 제한: 오래 찾기만 하면 사용자는 멈춘 줄 안다. 60초에 "찾은 것으로 답하라", 150초부터 새로 찾기 막기, 210초에 그대로 마무리(끝까지 모드는 3배)
         val t0 = System.currentTimeMillis(); val k = if (ctx.autoMode) 3 else 1
+        // 시간이 다 돼도 일이 나아가고 있으면 알아서 두 번까지 더 준다(막힌 방법을 되풀이하는 중이면 안 준다). 그래도 못 끝내면 '이어서 할까요?'로 묻는다(2026-12-04 사용자 지시)
+        var limit = 210L * k; var extended = 0
         var nudged = false; var shownCards = 0
         var claimRetried = false
         var promptedExecution = false
@@ -419,11 +421,17 @@ class Agent(private val ctx: Context, private val store: Store) {
         try {
             repeat(if (ctx.autoMode) MAX_STEPS * 2 else MAX_STEPS) {
                 if (cancel || stopAll) return Reply("그만했어요.", env.cards, steps)
-                if (sec() > 210 * k) {
+                if (sec() > limit && extended < 2 && repeats.takeHits() == 0) {
+                    extended++; limit += 210L * k; onStep(ctx.tr(R.string.agent_time_more))
+                }
+                if (sec() > limit) {
                     // 멈췄다는 것을 바로 알린다. 마무리 한 줄은 40초만 기다린다(예전엔 안내 없이 최대 3분을 더 기다렸다, 2026-12-02 사용자 제보)
                     onStep(ctx.tr(R.string.agent_time_up))
                     val say = if (stillLooking()) partial else wrapUp(instructions() + "\n\n시간이 다 됐다. 도구 없이, 지금까지 찾은 것만으로 한두 줄로 답하라. 못 찾은 것은 못 찾았다고 말하라. 개수·시각 같은 숫자는 도구 결과에 그대로 있는 것만 쓰고 지어내지 말 것.", input)
-                    return Reply(polish(autoProducts(env.cards, readItems, placesRead, say.ifBlank { "시간이 오래 걸려 여기까지만 했어요." }), env.cards), env.cards, steps)
+                    // 시간 때문에 멈춘 일은 한 번 눌러 이어 가게 한다(2026-12-04 사용자 제보: 복잡한 일을 시키면 시간 제한으로 못 했다고만 함)
+                    val reply = polish(autoProducts(env.cards, readItems, placesRead, say.ifBlank { "시간이 오래 걸려 여기까지만 했어요." }), env.cards)
+                    if (!hasChoices(env.cards)) env.cards.put(JSONObject().put("type", "choices").put("question", "이어서 할까요?").put("options", JSONArray().put("이어서 해 줘").put("그만")).put("recommend", 0))
+                    return Reply(reply, env.cards, steps)
                 }
                 shrink(input)
                 val out = try { call(input) } catch (e: java.io.InterruptedIOException) { shrink(input, keep = 1, max = 300); call(input) }
@@ -480,7 +488,7 @@ class Agent(private val ctx: Context, private val store: Store) {
                     steps.add(label); onStep(label); used.add(name)
                     val dry = TestFlags.dry || (BuildConfig.DEBUG && ctx.getSharedPreferences("kimchi_prefs", android.content.Context.MODE_PRIVATE).getBoolean("test_dry", false))
                     TestFlags.onTool?.invoke(name)
-                    val late = sec() > 150 * k && name in SEARCHY
+                    val late = sec() > limit - 60 * k && name in SEARCHY
                     val cardsBefore = env.cards.length()
                     var result = if (dry && name in setOf("ai_call_now", "sms_later", "answer_mode", "phone_alarm", "phone_timer")) "(시험 중이라 실제로 걸거나 보내지 않았음 — 성공한 것으로 치고 다음으로)"
                         else if (late) "(시간이 너무 걸려 더 찾지 않았음. 지금까지 찾은 것으로 카드와 한 줄 답을 낼 것. 모자라면 ask_choices 로 물을 것)"
@@ -566,6 +574,8 @@ class Agent(private val ctx: Context, private val store: Store) {
             return Reply(if (m.contains("로그인") || m.contains("API 키")) m else "연결이 잠깐 끊겼어요. 다시 말해 주세요. (${short.trim().take(70)})", env.cards, steps)
         }
     }
+
+    private fun hasChoices(cards: JSONArray) = (0 until cards.length()).any { cards.optJSONObject(it)?.optString("type") == "choices" }
 
     /** 시간이 다 됐을 때의 마무리 한 줄. 정해진 시간 안에 못 받으면 빈 글(그러면 앱이 정해 둔 말로 끝낸다) */
     private fun wrapUp(instructions: String, input: JSONArray, waitSec: Long = 40L / TestFlags.timeDiv): String {

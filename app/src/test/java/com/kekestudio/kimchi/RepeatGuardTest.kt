@@ -18,4 +18,10 @@ class RepeatGuardTest {
         assertEquals("", g.note("browser_scroll", "{}", "글 4개"))          // 달라지면 다시 처음부터
         assertTrue(g.note("browser_scroll", "{}", "글 4개").contains("다른 방법"))
     }
+
+    @org.junit.Test fun hitsCountOnlyStuckRepeatsAndReset() {
+        val g = RepeatGuard()
+        g.note("a", "{}", "x"); g.note("a", "{}", "x"); org.junit.Assert.assertEquals(0, g.takeHits())
+        g.note("a", "{}", "x"); org.junit.Assert.assertEquals(1, g.takeHits()); org.junit.Assert.assertEquals(0, g.takeHits())
+    }
 }

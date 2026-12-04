@@ -329,6 +329,7 @@
     <string name="recover_pending_only">尚未开始的请求已保存，恢复后将依次开始。</string>
     <string name="agent_working">智能助手操作中</string>
     <string name="agent_time_up">时间到了，正在收尾</string>
+    <string name="agent_time_more">延长时间继续处理中</string>
     <string name="interrupted_count">已中断的请求（%1$d）</string>
     <string name="interrupted_title">已中断的请求</string>
     <string name="interrupted_detail">%1$s\n最后一步 · %2$s\n请先查看预约、短信和付款状态。</string>

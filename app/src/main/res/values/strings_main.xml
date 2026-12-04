@@ -329,6 +329,7 @@
     <string name="recover_pending_only">아직 시작하지 않은 부탁을 보관했어요. 재개하면 순서대로 시작합니다.</string>
     <string name="agent_working">에이전트 동작 중</string>
     <string name="agent_time_up">시간이 다 돼 마무리하는 중</string>
+    <string name="agent_time_more">시간을 늘려 계속하는 중</string>
     <string name="interrupted_count">중단된 부탁 %1$d건</string>
     <string name="interrupted_title">중단된 부탁</string>
     <string name="interrupted_detail">%1$s\n마지막 단계 · %2$s\n예약·문자·결제는 처리 내역을 먼저 확인해 주세요.</string>
